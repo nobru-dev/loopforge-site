@@ -1,12 +1,12 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LoopForge 多仓实战：搭建一条可复用的端到端交付流程 · LoopForge 博客</title>
-<meta name="description" content="以 Web、API 和 E2E 三个仓库为例，通过统一运行环境、六类角色、父子 SOP、确定性验证与人工验收，把一次真实需求推进到三个可评审 PR。">
-<meta property="og:title" content="LoopForge 多仓实战：搭建一条可复用的端到端交付流程"><meta property="og:description" content="以 Web、API 和 E2E 三个仓库为例，通过统一运行环境、六类角色、父子 SOP、确定性验证与人工验收，把一次真实需求推进到三个可评审 PR。">
-<meta property="og:type" content="article"><meta property="og:url" content="https://loopforge.cn/blog/multi-repo-end-to-end-delivery/">
-<meta property="og:image" content="https://loopforge.cn/blog/multi-repo-end-to-end-delivery/img/cover-2.35.png"><meta property="article:published_time" content="2026-12-01">
-<link rel="canonical" href="https://loopforge.cn/blog/multi-repo-end-to-end-delivery/">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopForge Multi-Repo in Practice: Build a Reusable End-to-End Delivery Flow · LoopForge Blog</title>
+<meta name="description" content="Using Web, API and E2E repositories as an example, this post moves one real requirement into three reviewable PRs with a shared runtime environment, six roles, parent and child SOPs, deterministic verification and human acceptance.">
+<meta property="og:title" content="LoopForge Multi-Repo in Practice: Build a Reusable End-to-End Delivery Flow"><meta property="og:description" content="Using Web, API and E2E repositories as an example, this post moves one real requirement into three reviewable PRs with a shared runtime environment, six roles, parent and child SOPs, deterministic verification and human acceptance.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://nobru-dev.github.io/loopforge-site/blog/multi-repo-end-to-end-delivery/">
+<meta property="og:image" content="https://nobru-dev.github.io/loopforge-site/blog/multi-repo-end-to-end-delivery/img/cover-2.35.png"><meta property="article:published_time" content="2026-12-01">
+<link rel="canonical" href="https://nobru-dev.github.io/loopforge-site/blog/multi-repo-end-to-end-delivery/">
 <meta name="referrer" content="no-referrer"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="alternate" type="application/rss+xml" title="LoopForge 博客" href="https://loopforge.cn/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="LoopForge Blog" href="https://nobru-dev.github.io/loopforge-site/blog/feed.xml">
 <link rel="preload" href="../../site/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site/site.css?v=39">
 <link rel="stylesheet" href="../blog.css?v=6">
@@ -15,171 +15,171 @@
 <link rel="stylesheet" href="../../site/chrome.css?v=8">
 <link rel="stylesheet" href="../reader.css?v=5">
 </head><body class="bp-page reader-edition" data-root="../../" data-slug="multi-repo-end-to-end-delivery">
-<a class="skip-link" href="#main">跳到内容 / Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="nav"></div>
 <main class="bp" id="main">
  <header class="bp-head">
   <div class="reader-imprint">
-  <a class="bp-back rv" data-d="0" data-href="blog/" href="../"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><em lang="en">Journal<span>.</span></em><span class="imprint-link" data-t="back">返回博客</span></a>
+<a class="bp-back rv" data-d="0" data-href="blog/" href="../"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><em lang="en">Journal<span>.</span></em><span class="imprint-link" data-t="back">Back to blog</span></a>
   </div>
-  <div class="bc-meta rv" data-d="60"><span class="bc-tag" data-tag="tutorial" data-tag-label="tutorial">上手教程</span><time datetime="2026-12-01">2026 年 12 月 1 日</time><span class="bc-dot"></span><span data-min="30">30 分钟阅读</span></div>
-  <h1 class="rv" data-d="120">LoopForge 多仓实战：搭建一条可复用的端到端交付流程</h1>
-  <p class="bp-sum rv" data-d="200">以 Web、API 和 E2E 三个仓库为例，通过统一运行环境、六类角色、父子 SOP、确定性验证与人工验收，把一次真实需求推进到三个可评审 PR。</p>
-  <div class="bp-by rv" data-d="260"><span class="bl-av"><svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="bpav" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#bpav)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LoopForge 团队<span class="bp-zh" hidden data-t="zhOnly"></span></div>
+  <div class="bc-meta rv" data-d="60"><span class="bc-tag" data-tag="tutorial" data-tag-label="tutorial">Getting-started tutorial</span><time datetime="2026-12-01">December 1, 2026</time><span class="bc-dot"></span><span data-min="30">30 min read</span></div>
+  <h1 class="rv" data-d="120">LoopForge Multi-Repo in Practice: Build a Reusable End-to-End Delivery Flow</h1>
+  <p class="bp-sum rv" data-d="200">Using Web, API and E2E repositories as an example, this post moves one real requirement into three reviewable PRs with a shared runtime environment, six roles, parent and child SOPs, deterministic verification and human acceptance.</p>
+  <div class="bp-by rv" data-d="260"><span class="bl-av"><svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="bpav" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#bpav)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LoopForge team<span class="bp-zh" hidden data-t="zhOnly"></span></div>
  </header>
- <figure class="bp-cover rv" data-d="320"><span class="bc-cv"><img src="../multi-repo-end-to-end-delivery/img/cover-2.35.png" alt="LoopForge 多仓实战：搭建一条可复用的端到端交付流程"></span></figure>
+ <figure class="bp-cover rv" data-d="320"><span class="bc-cv"><img src="../multi-repo-end-to-end-delivery/img/cover-2.35.png" alt="LoopForge Multi-Repo in Practice: Build a Reusable End-to-End Delivery Flow"></span></figure>
  <div class="bp-grid">
   <article class="bp-body">
 <div class="article-multi-repo-practice">
-<h2>导读</h2>
-<p>在日常研发中，一个完整的项目往往涉及多个代码仓库。前端、后端各自维护、独立演进，交付时却要作为一个整体。真正的难点不是让几个 Agent 各自把代码写完，而是让分散在不同仓库里的需求、接口、实现和测试始终围绕同一个目标推进，最终形成一条可验证、可评审、可验收的交付链路。</p>
-<p>LoopForge 正是用来解决这类多 Agent、多仓协作问题的。它可以通过 SOP 把多个仓库、不同角色和各个交付环节组织起来，让 Agent 按照明确的分工协同工作，并在关键节点引入人工确认。</p>
-<p>接下来，本文将用一个由三个代码仓库组成的小型 Demo 展开演示。业务本身并不复杂，重点是完整呈现如何借助统一的运行环境、清晰的角色分工、独立评审和人工确认，把一次多仓需求一步步推进到交付。这套流程也可以作为模板，用到更复杂的真实项目中。</p>
-<h2>一、演示项目与本次需求</h2>
-<p>演示项目是一套简单的会议室预约系统，由三个代码仓库共同组成：</p>
+<h2>Introduction</h2>
+<p>In day-to-day development, a complete project often spans several code repositories. Frontend and backend are maintained and evolve independently, yet they have to ship as a whole. The hard part is not getting several Agents to each finish their own code. It is keeping the requirements, interfaces, implementations and tests scattered across repositories pointed at the same goal, so that the result is a delivery chain that can be verified, reviewed and accepted.</p>
+<p>LoopForge is built for this kind of multi-Agent, multi-repository collaboration. It uses an SOP to organize multiple repositories, different roles and each delivery stage, so Agents work together under a clear division of labor, with human approval at the key points.</p>
+<p>This post walks through a small demo made of three code repositories. The business logic is simple. The point is to show the whole path: how a shared runtime environment, clear roles, independent review and human approval carry a multi-repo requirement step by step to delivery. You can reuse the flow as a template for more complex real projects.</p>
+<h2>1. The Demo Project and This Requirement</h2>
+<p>The demo project is a simple meeting-room reservation system made of three code repositories:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>仓库</th>
-<th>职责</th>
+<th>Repository</th>
+<th>Responsibility</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>meeting-room-web</code></td>
-<td>提供会议室查询、预约操作和页面状态展示。</td>
+<td>Provides meeting-room search, reservation actions and page state display.</td>
 </tr>
 <tr>
 <td><code>meeting-room-api</code></td>
-<td>提供查询和预约接口，并负责预约时段的冲突检查。</td>
+<td>Provides the search and reservation endpoints, and checks reservation time slots for conflicts.</td>
 </tr>
 <tr>
 <td><code>meeting-room-e2e</code></td>
-<td>使用 Playwright 模拟用户操作，验证完整业务流程。</td>
+<td>Uses Playwright to simulate user actions and verify the complete business flow.</td>
 </tr>
 </tbody>
 </table></div>
-<p>当前系统已经支持查询空闲会议室和创建预约，本次要新增「取消预约」功能：用户取消预约后，该记录需要从列表中消失，原来的会议室和时段也要重新变为可预约。</p>
-<p>这个需求会同时改动 Web、API 和 E2E 三个仓库，正好可以用来演示如何通过 LoopForge 完成一次从需求分析、并行开发、端到端测试到评审验收的多仓交付。</p>
-<figure id="figure-1"><img src="img/fig-01.png" alt="图 1：尚未提供取消预约功能的会议室预约页面" width="2886" height="1642" loading="lazy"><figcaption>图 1：功能改造前的会议室预约页面。</figcaption></figure>
-<p><strong>三个 Demo 仓库：</strong></p>
+<p>The system already supports searching for available meeting rooms and creating reservations. This time we add a “Cancel reservation” feature: after a user cancels a reservation, the record must disappear from the list, and the original meeting room and time slot must become available again.</p>
+<p>This requirement changes the Web, API and E2E repositories at the same time, which makes it a good case for showing how LoopForge delivers across repositories, from requirement analysis and parallel development to end-to-end testing, review and acceptance.</p>
+<figure id="figure-1"><img src="img/fig-01.png" alt="Figure 1: The meeting-room reservation page before the cancel feature" width="2886" height="1642" loading="lazy"><figcaption>Figure 1: The meeting-room reservation page before the change.</figcaption></figure>
+<p><strong>The three demo repositories:</strong></p>
 <ul>
 <li><a href="https://github.com/ZHQ-74014/meeting-room-web">meeting-room-web</a></li>
 <li><a href="https://github.com/ZHQ-74014/meeting-room-api">meeting-room-api</a></li>
 <li><a href="https://github.com/ZHQ-74014/meeting-room-e2e">meeting-room-e2e</a></li>
 </ul>
-<p>如果想跟着教程动手实践，可以先将三个仓库 Fork 到自己的 GitHub 账号，再把 Fork 后的仓库接入 LoopForge。这样，后续就可以将修改推送到自己的仓库并创建 PR。</p>
-<h2>二、创建项目并绑定多个仓库</h2>
-<p>明确演示需求后，我们先在 LoopForge 中创建一个项目，作为这次多仓协作的统一入口。</p>
-<p>这里的“项目”不是一个新的代码仓库，也不会把三份代码合并到一起。它更像一个协作空间，用来组织后续要使用的代码仓库、角色、SOP 和需求。</p>
-<h3>第 1 步：创建项目</h3>
-<p>进入 <strong>设置 → 项目配置 → 新建项目</strong>，按下面的示例填写：</p>
+<p>To follow along, first fork the three repositories to your own GitHub account, then connect the forked repositories to LoopForge. That way you can push changes to your own repositories and create PRs.</p>
+<h2>2. Create a Project and Bind Multiple Repositories</h2>
+<p>With the requirement clear, we first create a project in LoopForge as the single entry point for this multi-repo collaboration.</p>
+<p>Here the “project” is not a new code repository, and it does not merge the three codebases. It works more like a collaboration space that organizes the repositories, roles, SOPs and requirements used later.</p>
+<h3>Step 1: Create the project</h3>
+<p>Go to <strong>Settings → Project configuration → New project</strong> and fill in the fields as in this example:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>配置项</th>
-<th>示例</th>
+<th>Setting</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>项目名称</td>
-<td>会议室多仓交付演示</td>
+<td>Project name</td>
+<td>Meeting-room multi-repo delivery demo</td>
 </tr>
 <tr>
-<td>标识与 Key</td>
-<td>保留系统自动生成的值</td>
+<td>ID and Key</td>
+<td>Keep the system-generated values</td>
 </tr>
 <tr>
-<td>项目说明</td>
-<td>用于演示会议室 Web、API 和 E2E 三仓端到端交付</td>
+<td>Description</td>
+<td>Demo of end-to-end delivery across the meeting-room Web, API and E2E repositories</td>
 </tr>
 <tr>
-<td>默认 SOP</td>
-<td>先选一条已有的 SOP</td>
+<td>Default SOP</td>
+<td>Pick any existing SOP for now</td>
 </tr>
 </tbody>
 </table></div>
-<p>创建项目时，「默认 SOP」是必填项。由于我们自己的 SOP 还没搭好，这里先用已有流程完成项目配置。等到后面创建需求时，直接选择我们创建的 SOP 就好，不用专门回来修改项目默认值。</p>
-<p>项目创建后，用顶部的项目切换器切换到「会议室多仓交付演示」。</p>
-<figure id="figure-2"><img src="img/fig-02.png" alt="图 2" width="1074" height="716" loading="lazy"><figcaption>图 2：创建项目。</figcaption></figure>
-<h3>第 2 步：接入三个代码仓库</h3>
-<p>进入 <strong>设置 → 项目配置 → 会议室多仓交付演示 → 代码仓库</strong>，点击「添加仓库」，依次填写三个仓库的地址并保存。如果已经将示例仓库 Fork 到自己的 GitHub 账号，这里填写 Fork 后的仓库地址。</p>
+<p>“Default SOP” is required when creating a project. Our own SOP is not built yet, so we use an existing flow to finish the project setup. When we create the requirement later, we pick our own SOP directly and do not need to come back to change the project default.</p>
+<p>After the project is created, use the project switcher at the top to switch to “Meeting-room multi-repo delivery demo”.</p>
+<figure id="figure-2"><img src="img/fig-02.png" alt="Figure 2" width="1074" height="716" loading="lazy"><figcaption>Figure 2: Create the project.</figcaption></figure>
+<h3>Step 2: Connect the three code repositories</h3>
+<p>Go to <strong>Settings → Project configuration → Meeting-room multi-repo delivery demo → Repos</strong>, click “Add repository”, enter the addresses of the three repositories one by one and save. If you forked the sample repositories to your own GitHub account, enter the forked repository addresses here.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>仓库</th>
-<th>主分支</th>
-<th>集成分支</th>
-<th>设为项目默认仓库</th>
+<th>Repository</th>
+<th>Default branch</th>
+<th>Integration branch</th>
+<th>Set as Project default Repository</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>meeting-room-web</code></td>
 <td><code>main</code></td>
-<td>留空</td>
-<td>是</td>
+<td>Leave empty</td>
+<td>Yes</td>
 </tr>
 <tr>
 <td><code>meeting-room-api</code></td>
 <td><code>main</code></td>
-<td>留空</td>
-<td>否</td>
+<td>Leave empty</td>
+<td>No</td>
 </tr>
 <tr>
 <td><code>meeting-room-e2e</code></td>
 <td><code>main</code></td>
-<td>留空</td>
-<td>否</td>
+<td>Leave empty</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
-<figure id="figure-3"><img src="img/fig-03.png" alt="图 3" width="1853" height="559" loading="lazy"><figcaption>图 3：绑定三个仓库。</figcaption></figure>
-<p>这里需要区分两个概念：</p>
+<figure id="figure-3"><img src="img/fig-03.png" alt="Figure 3" width="1853" height="559" loading="lazy"><figcaption>Figure 3: Bind the three repositories.</figcaption></figure>
+<p>Two concepts need to be kept apart:</p>
 <ul>
-<li><strong>在项目中绑定仓库</strong>：确定这个项目可以使用哪些代码仓库。</li>
-<li><strong>创建需求时选择仓库</strong>：确定本次需求实际涉及哪些代码仓库。</li>
+<li><strong>Binding repositories in the project</strong>: decides which code repositories the project can use.</li>
+<li><strong>Selecting repositories when creating a requirement</strong>: decides which code repositories this requirement actually involves.</li>
 </ul>
-<p>将 <code>meeting-room-web</code> 设置为默认仓库，代表没有手动选择仓库时，LoopForge 会优先使用它，并不会自动带上另外两个仓库。因此，后面创建「取消预约」需求时，还需要明确选中 Web、API 和 E2E 三个仓库。</p>
-<h2>三、配置 Docker 运行环境</h2>
-<p>三个仓库已经接入项目，接下来要为它们准备一套运行环境。</p>
-<p>这个 Demo 的 Web 和 API 需要 Node.js，E2E 测试还需要 Playwright 和浏览器。为了避免给每个仓库单独配置，我们可以把这些工具统一装进 Docker 镜像。后续无论是在对话中调试，还是通过 SOP 执行任务，都可以使用这套环境。</p>
-<p>LoopForge 支持自定义 Docker 沙箱，相关配置分为两部分：</p>
+<p>Setting <code>meeting-room-web</code> as the default repository means LoopForge uses it first when no repository is selected manually. It does not automatically include the other two. So when we create the “Cancel reservation” requirement later, we still need to select the Web, API and E2E repositories explicitly.</p>
+<h2>3. Configure the Docker Runtime Environment</h2>
+<p>The three repositories are connected to the project. Next we prepare a runtime environment for them.</p>
+<p>In this demo, Web and API need Node.js, and E2E testing also needs Playwright and a browser. To avoid configuring each repository separately, we install these tools into one Docker image. That environment can then be used both for debugging in chat and for running tasks through an SOP.</p>
+<p>LoopForge supports custom Docker sandboxes. The configuration has two parts:</p>
 <ul>
-<li><strong>Dockerfile</strong>：定义基础镜像、预装的工具及其版本。</li>
-<li><strong>Docker 沙箱</strong>：引用 Dockerfile，并设置运行时的环境变量、容器根文件系统是否只读等选项。</li>
+<li><strong>Dockerfile</strong>: defines the base image, the preinstalled tools and their versions.</li>
+<li><strong>Docker sandbox</strong>: references the Dockerfile and sets options such as runtime environment variables and whether the container root filesystem is read-only.</li>
 </ul>
-<h3>第 3 步：创建 Dockerfile</h3>
-<p>进入 <strong>设置 → 环境资产 → Dockerfile → 新建 Dockerfile</strong>，填写基本信息：</p>
+<h3>Step 3: Create the Dockerfile</h3>
+<p>Go to <strong>Settings → Environment assets → Dockerfile → New Dockerfile</strong> and fill in the basic information:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>配置项</th>
-<th>示例</th>
+<th>Setting</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>标识</td>
+<td>ID</td>
 <td><code>meeting-room-node</code></td>
 </tr>
 <tr>
-<td>名称</td>
-<td>会议室开发环境</td>
+<td>Name</td>
+<td>Meeting-room dev environment</td>
 </tr>
 <tr>
-<td>描述</td>
-<td>用于三仓开发、构建和端到端测试</td>
+<td>Description</td>
+<td>For development, build and end-to-end testing across the three repositories</td>
 </tr>
 </tbody>
 </table></div>
-<p>由于这套环境需要运行 Playwright 测试，我们直接使用 Playwright 官方镜像作为基础镜像。镜像中已经包含 Chromium、Chromium Headless Shell、FFmpeg 和浏览器运行所需的系统依赖，在此基础上再安装 CodeBuddy CLI、Git、Nginx 等工具。</p>
-<p>本例使用的镜像标签是 <code>v1.65.1-noble</code>，需要与 E2E 仓库中的 <code>@playwright/test</code> 版本保持一致。如果换成自己的项目，应先检查项目使用的 Playwright 版本，再选择对应的镜像标签，避免出现浏览器版本不匹配的问题。</p>
-<p>确认版本后，切换到 <strong>Dockerfile</strong> 标签页，粘贴下面的完整内容并保存。这份 Dockerfile 不使用 <code>COPY</code>，也不依赖本地文件，因此“构建上下文”保持为空即可。</p>
+<p>This environment has to run Playwright tests, so we use the official Playwright image as the base image. It already includes Chromium, Chromium Headless Shell, FFmpeg and the system dependencies the browsers need. On top of it we install tools such as CodeBuddy CLI, Git and Nginx.</p>
+<p>This example uses the image tag <code>v1.65.1-noble</code>, which must match the <code>@playwright/test</code> version in the E2E repository. For your own project, check which Playwright version it uses first, then choose the matching image tag, to avoid browser version mismatches.</p>
+<p>Once the version is confirmed, switch to the <strong>Dockerfile</strong> tab, paste the full content below and save. This Dockerfile does not use <code>COPY</code> and does not depend on local files, so the “build context” can stay empty.</p>
 <details class="foldable">
-<summary>展开查看完整 Dockerfile</summary>
-<pre><code class="language-dockerfile"># 基础镜像版本须与 E2E 项目的 @playwright/test 版本一致。
+<summary>Show the full Dockerfile</summary>
+<pre><code class="language-dockerfile"># The base image version must match the @playwright/test version of the E2E project.
 FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
 ARG CODEBUDDY_VERSION=2.167.0
@@ -214,7 +214,7 @@ RUN npm install --global --no-audit --no-fund \
     &amp;&amp; command -v codebuddy \
     &amp;&amp; test &quot;$(codebuddy --version)&quot; = &quot;${CODEBUDDY_VERSION}&quot;
 
-# 验证运行工具及版本。
+# Verify the runtime tools and their versions.
 RUN set -eu; \
     command -v node; \
     command -v npm; \
@@ -248,7 +248,7 @@ RUN set -eu; \
         -print \
         | sort
 
-# 验证预装的浏览器组件。
+# Verify the preinstalled browser components.
 RUN set -eu; \
     chromium_bin=&quot;$(find &quot;${PLAYWRIGHT_BROWSERS_PATH}&quot; \
         -maxdepth 5 \
@@ -303,61 +303,61 @@ WORKDIR /workspace
 CMD [&quot;bash&quot;]
 </code></pre>
 </details>
-<figure id="figure-4"><img src="img/fig-04.png" alt="图 4" width="1706" height="804" loading="lazy"><figcaption>图 4：创建 Dockerfile。</figcaption></figure>
-<h3>第 4 步：创建 Docker 沙箱</h3>
-<p>Dockerfile 保存后，进入 <strong>设置 → 环境资产 → 沙箱 → 新建沙箱</strong>。隔离方式选 <code>docker</code>，Dockerfile 选刚建好的「会议室开发环境」。</p>
+<figure id="figure-4"><img src="img/fig-04.png" alt="Figure 4" width="1706" height="804" loading="lazy"><figcaption>Figure 4: Create the Dockerfile.</figcaption></figure>
+<h3>Step 4: Create the Docker sandbox</h3>
+<p>After saving the Dockerfile, go to <strong>Settings → Environment assets → Sandboxes → New Sandbox</strong>. Set Isolation to <code>docker</code> and select the Dockerfile you just created, “Meeting-room dev environment”.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>配置项</th>
-<th>示例</th>
+<th>Setting</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>标识</td>
+<td>ID</td>
 <td><code>meeting-room-docker</code></td>
 </tr>
 <tr>
-<td>名称</td>
-<td>会议室三仓 Docker 沙箱</td>
+<td>Name</td>
+<td>Meeting-room three-repo Docker sandbox</td>
 </tr>
 <tr>
-<td>描述</td>
-<td>用于会议室预约三仓 SOP 和对话工作区</td>
+<td>Description</td>
+<td>For the meeting-room reservation three-repo SOP and the chat workspace</td>
 </tr>
 <tr>
-<td>隔离方式</td>
-<td><code>docker</code>（OCI 容器）</td>
+<td>Isolation</td>
+<td><code>docker</code> (OCI container)</td>
 </tr>
 <tr>
 <td>Dockerfile</td>
-<td>会议室开发环境</td>
+<td>Meeting-room dev environment</td>
 </tr>
 <tr>
-<td>容器根文件系统只读</td>
-<td>关闭</td>
+<td>Read-only container root filesystem</td>
+<td>Off</td>
 </tr>
 </tbody>
 </table></div>
-<p>在 <strong>环境变量</strong> 中填入下面的内容，再保存。<code>PLAYWRIGHT_BROWSERS_PATH</code> 告诉 Playwright 去哪里找预装的浏览器。</p>
+<p>Enter the content below in <strong>Environment variable</strong> and save. <code>PLAYWRIGHT_BROWSERS_PATH</code> tells Playwright where to find the preinstalled browsers.</p>
 <pre><code class="language-json">{
   &quot;CI&quot;: &quot;true&quot;,
   &quot;PLAYWRIGHT_BROWSERS_PATH&quot;: &quot;/ms-playwright&quot;
 }
 </code></pre>
-<p>这里把「容器根文件系统只读」保持关闭。开启后，工作区仍然可写，但容器里的 <code>/usr</code>、<code>/etc</code> 等目录会变成只读，<code>/tmp</code> 也会改用容量有限的临时内存盘。这个示例沿用界面建议，不额外加这层限制。</p>
-<figure id="figure-5"><img src="img/fig-05.png" alt="图 5" width="1694" height="733" loading="lazy"><figcaption>图 5：创建 Docker 沙箱。</figcaption></figure>
-<h3>第 5 步：开个对话，验证沙箱</h3>
-<p>Dockerfile 和沙箱都配好了，先别急着搭 SOP。我们可以单独开一个对话，让沙箱实际跑一次，看看这套环境有没有配好。</p>
-<p>在项目里新建对话，打开 <strong>高级设置 → 显示运行环境选择</strong>，选「会议室三仓 Docker 沙箱」，然后发送下面的提示词，让 Agent 检出三个仓库并做一次巡检。</p>
+<p>We leave “Read-only container root filesystem” off here. When it is on, the workspace is still writable, but directories such as <code>/usr</code> and <code>/etc</code> inside the container become read-only, and <code>/tmp</code> switches to a size-limited in-memory temporary disk. This example follows the UI suggestion and does not add that restriction.</p>
+<figure id="figure-5"><img src="img/fig-05.png" alt="Figure 5" width="1694" height="733" loading="lazy"><figcaption>Figure 5: Create the Docker sandbox.</figcaption></figure>
+<h3>Step 5: Open a chat and verify the sandbox</h3>
+<p>The Dockerfile and sandbox are configured, but do not rush into building the SOP. We can open a separate chat and let the sandbox run once, to see whether the environment is set up correctly.</p>
+<p>Create a new chat in the project, open <strong>Advanced settings → Show runtime environment picker</strong>, select “Meeting-room three-repo Docker sandbox”, then send the prompt below so the Agent checks out the three repositories and runs an inspection.</p>
 <details class="foldable">
-<summary>展开查看沙箱巡检提示词</summary>
-<pre><code class="language-text">请新开一个工作区，检出本项目全部三个仓库。
+<summary>Show the sandbox inspection prompt</summary>
+<pre><code class="language-text">Open a new workspace and check out all three repositories of this project.
 
-只做运行环境巡检，不修改文件、不提交代码、不创建 PR。
+Only inspect the runtime environment. Do not modify files, commit code or create PRs.
 
-请执行并报告：
+Run the following and report the results:
 
 1. echo &quot;$PATH&quot;
 2. command -v node
@@ -372,142 +372,142 @@ CMD [&quot;bash&quot;]
 11. git --version
 12. command -v rg
 13. rg --version
-14. 检查 PLAYWRIGHT_BROWSERS_PATH 是否为 /ms-playwright，并确认 Chromium 和 Chromium Headless Shell 都能执行
-15. 列出工作区一级目录
-16. 对三个仓库分别执行 git status --short
-17. 对三个仓库分别执行 git branch --show-current
+14. Check whether PLAYWRIGHT_BROWSERS_PATH is /ms-playwright, and confirm that both Chromium and Chromium Headless Shell can run
+15. List the top-level directories of the workspace
+16. Run git status --short in each of the three repositories
+17. Run git branch --show-current in each of the three repositories
 </code></pre>
 </details>
-<figure id="figure-6"><img src="img/fig-06.png" alt="图 6：新建对话并选择会议室三仓 Docker 沙箱" width="1121" height="504" loading="lazy"><figcaption>图 6：选择会议室三仓 Docker 沙箱并发送巡检提示词。</figcaption></figure>
-<p>等 Agent 跑完，可以先看工具是否正常，再看三个仓库有没有拉下来：</p>
+<figure id="figure-6"><img src="img/fig-06.png" alt="Figure 6: Create a new chat and select the meeting-room three-repo Docker sandbox" width="1121" height="504" loading="lazy"><figcaption>Figure 6: Select the meeting-room three-repo Docker sandbox and send the inspection prompt.</figcaption></figure>
+<p>When the Agent finishes, first check that the tools work, then check that the three repositories were pulled down:</p>
 <ul>
-<li><strong>运行环境</strong>：Node.js 版本应不低于 <code>22</code>，CodeBuddy 应为 <code>2.167.0</code>，npm、Nginx、Git 和 ripgrep 都应能正常执行。<code>PLAYWRIGHT_BROWSERS_PATH</code> 应指向 <code>/ms-playwright</code>，Chromium 和 Chromium Headless Shell 也都应能正常执行。</li>
-<li><strong>工作区</strong>：一级目录里应有 <code>meeting-room-web</code>、<code>meeting-room-api</code> 和 <code>meeting-room-e2e</code>。在三个仓库里执行 <code>git status --short</code>，命令都应成功且没有输出，说明 Git 没有发现待提交的改动或未被忽略的未跟踪文件。</li>
+<li><strong>Runtime environment</strong>: the Node.js version should be at least <code>22</code>, CodeBuddy should be <code>2.167.0</code>, and npm, Nginx, Git and ripgrep should all run normally. <code>PLAYWRIGHT_BROWSERS_PATH</code> should point to <code>/ms-playwright</code>, and Chromium and Chromium Headless Shell should both run normally.</li>
+<li><strong>Workspace</strong>: the top-level directory should contain <code>meeting-room-web</code>, <code>meeting-room-api</code> and <code>meeting-room-e2e</code>. Running <code>git status --short</code> in the three repositories should succeed with no output, which means Git found no uncommitted changes and no untracked files that are not ignored.</li>
 </ul>
-<figure id="figure-7"><img src="img/fig-07.png" alt="图 7：沙箱巡检结果" width="1033" height="761" loading="lazy"><figcaption>图 7：沙箱巡检结果。</figcaption></figure>
-<p>这两组检查都符合预期，就可以接着配置角色了。</p>
-<h2>四、配置角色与协作规则</h2>
-<p>在多 Agent、多仓协作中，角色配置可以分成两个层次：</p>
+<figure id="figure-7"><img src="img/fig-07.png" alt="Figure 7: Sandbox inspection result" width="1033" height="761" loading="lazy"><figcaption>Figure 7: Sandbox inspection result.</figcaption></figure>
+<p>If both groups of checks match expectations, we can move on to configuring roles.</p>
+<h2>4. Configure Roles and Collaboration Rules</h2>
+<p>In multi-Agent, multi-repo collaboration, role configuration has two layers:</p>
 <ul>
-<li><strong>统一规则</strong>：约束所有角色都要遵守的协作边界和交付要求。</li>
-<li><strong>角色任务书</strong>：说明某个角色负责什么、可以修改哪些仓库，以及需要输出什么结果。</li>
+<li><strong>Shared rules</strong>: the collaboration boundaries and delivery requirements that every role must follow.</li>
+<li><strong>Role briefs</strong>: what a given role is responsible for, which repositories it may modify, and what output it must produce.</li>
 </ul>
-<p>把通用要求集中写进统一规则，可以避免在多份任务书中重复，也能减少角色越过职责范围修改代码的情况。</p>
-<h3>1. 创建统一协作规则</h3>
-<p>先创建一条所有角色都要遵守的规则：</p>
+<p>Putting the common requirements in the shared rules avoids repeating them in several briefs, and reduces cases where a role changes code outside its responsibility.</p>
+<h3>1. Create the shared collaboration rule</h3>
+<p>First create one rule that every role must follow:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>配置项</th>
-<th>内容</th>
+<th>Setting</th>
+<th>Content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>名称</td>
-<td>会议室三仓交付约束</td>
+<td>Name</td>
+<td>Meeting-room three-repo delivery constraints</td>
 </tr>
 <tr>
-<td>标识</td>
+<td>ID</td>
 <td><code>meeting-room-delivery-constraints</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>这条规则主要约束两类问题：</p>
+<p>This rule mainly constrains two kinds of problems:</p>
 <ul>
-<li><strong>工作边界</strong>：角色只能修改职责范围内的仓库，但可以只读检查其他仓库；不得擅自切换分支、合并 PR 或修改无关代码。</li>
-<li><strong>结果可信度</strong>：如实记录执行过的命令、测试结果、失败原因和未验证范围，不能把没有执行的检查写成已经通过。</li>
+<li><strong>Work boundaries</strong>: a role may only modify repositories within its responsibility, but may inspect other repositories read-only; it must not switch branches, merge PRs or change unrelated code on its own.</li>
+<li><strong>Trustworthy results</strong>: record the commands actually run, test results, failure reasons and unverified scope honestly. Never write a check that was not run as passed.</li>
 </ul>
 <details class="foldable">
-<summary>展开查看统一工程规则</summary>
-<pre><code class="language-text">当前工作区包含 meeting-room-web、meeting-room-api 和 meeting-room-e2e 三个仓库。
+<summary>Show the shared engineering rules</summary>
+<pre><code class="language-text">The current workspace contains three repositories: meeting-room-web, meeting-room-api and meeting-room-e2e.
 
-1. 开始工作前必须阅读需求和相关仓库 README；有上游产物时，也要一并阅读。
-2. 不得执行 git checkout、git switch 或擅自改变工作分支。
-3. 角色只能修改职责范围内的仓库；允许只读检查其他仓库。
-4. API 路径、请求、响应或错误码变化时，必须同步检查 Web 和 E2E。
-5. 不得伪造测试、构建、评审、PR 或 CI/CD 结果。
-6. 必须报告真实执行命令、退出码、失败原因和未验证范围。
-7. 不得写入或打印 Token、私钥、Cookie 或模型密钥。
-8. 未经授权不得合并 PR、直推 main 或触发生产部署。
-9. 只修改需求所需文件，不做无关重构和依赖升级。
-10. 修改了代码的角色、跨仓独立评审员和交付协调员，在完成各自任务前必须分别检查三个仓库的 git diff 和 git status。
+1. Before starting work, read the requirement and the README of the relevant repositories; if there are upstream artifacts, read them too.
+2. Do not run git checkout or git switch, and do not change the working branch on your own.
+3. A role may only modify repositories within its responsibility; read-only inspection of other repositories is allowed.
+4. When an API path, request, response or error code changes, Web and E2E must be checked in sync.
+5. Do not fabricate test, build, review, PR or CI/CD results.
+6. Report the commands actually run, exit codes, failure reasons and unverified scope.
+7. Do not write or print tokens, private keys, cookies or model keys.
+8. Do not merge PRs, push directly to main or trigger production deployment without authorization.
+9. Only modify files the requirement needs. No unrelated refactoring or dependency upgrades.
+10. Roles that modified code, the cross-repo independent reviewer and the delivery coordinator must each check git diff and git status of all three repositories before finishing their own task.
 </code></pre>
 </details>
-<figure id="figure-8"><img src="img/fig-08.png" alt="图 8：新建会议室三仓交付约束规则" width="1769" height="721" loading="lazy"><figcaption>图 8：创建统一规则。</figcaption></figure>
-<h3>2. 创建角色并配置任务书</h3>
-<p>统一规则创建完成后，接下来配置本次交付需要使用的六个角色。</p>
-<p>角色的创建入口和基础操作，可以参考 LoopForge 的<a href="https://loopforge.cn/blog/zero-to-one-first-sop/#requirement">《从零开始搭建第一条 SOP》</a>。</p>
-<p>六个角色使用相同的基础配置：</p>
+<figure id="figure-8"><img src="img/fig-08.png" alt="Figure 8: Create the meeting-room three-repo delivery constraints rule" width="1769" height="721" loading="lazy"><figcaption>Figure 8: Create the shared rule.</figcaption></figure>
+<h3>2. Create the roles and configure their briefs</h3>
+<p>With the shared rule in place, we configure the six roles this delivery needs.</p>
+<p>For where to create roles and the basic steps, see LoopForge’s <a href="https://nobru-dev.github.io/loopforge-site/blog/zero-to-one-first-sop/#requirement">“Build Your First SOP from Scratch”</a>.</p>
+<p>All six roles use the same base configuration:</p>
 <ul>
-<li>CLI 选择 CodeBuddy。</li>
-<li>为角色选择一个可用的模型。</li>
-<li>绑定「会议室三仓交付约束」规则。</li>
+<li>Select CodeBuddy as the CLI.</li>
+<li>Select an available model for the role.</li>
+<li>Bind the “Meeting-room three-repo delivery constraints” rule.</li>
 </ul>
-<p>这六个角色覆盖了从方案设计到最终交付的完整过程：需求与方案设计师先明确需求和接口约定；前端、API 和端到端测试工程师分别完成三个仓库中的实现与验证；跨仓独立评审员检查三仓改动能否正确配合；交付协调员负责汇总结果并创建 PR。</p>
+<p>These six roles cover the whole process from solution design to final delivery: the requirements and solution designer first settles the requirement and the interface contract; the frontend, API and end-to-end test engineers each implement and verify one of the three repositories; the cross-repo independent reviewer checks that the changes in the three repositories work together correctly; the delivery coordinator collects the results and creates the PRs.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>角色</th>
-<th>标识</th>
-<th>负责什么</th>
-<th>产物</th>
+<th>Role</th>
+<th>ID</th>
+<th>Responsibility</th>
+<th>Artifacts</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>需求与方案设计师</td>
+<td>Requirements and solution designer</td>
 <td><code>meeting-room-architect</code></td>
-<td>说明需求范围、接口约定和验收标准，不改代码</td>
-<td><code>requirement.md</code>、<code>design.md</code></td>
+<td>States the requirement scope, interface contract and acceptance criteria. Does not change code</td>
+<td><code>requirement.md</code>, <code>design.md</code></td>
 </tr>
 <tr>
-<td>前端开发工程师</td>
+<td>Frontend developer</td>
 <td><code>meeting-room-web-developer</code></td>
-<td>做取消入口、确认交互和页面刷新，只改 Web 仓库</td>
+<td>Builds the cancel entry, the confirmation interaction and the page refresh. Changes only the Web repository</td>
 <td><code>frontend-implementation.md</code></td>
 </tr>
 <tr>
-<td>API 开发工程师</td>
+<td>API developer</td>
 <td><code>meeting-room-api-developer</code></td>
-<td>做取消接口、错误处理和时段释放，只改 API 仓库</td>
+<td>Builds the cancel endpoint, error handling and time slot release. Changes only the API repository</td>
 <td><code>api-implementation.md</code></td>
 </tr>
 <tr>
-<td>端到端测试工程师</td>
+<td>End-to-end test engineer</td>
 <td><code>meeting-room-e2e-tester</code></td>
-<td>在 E2E 仓库补充并运行创建、取消和重新预约场景</td>
+<td>Adds and runs the create, cancel and rebook scenarios in the E2E repository</td>
 <td><code>e2e-report.md</code></td>
 </tr>
 <tr>
-<td>跨仓独立评审员</td>
+<td>Cross-repo independent reviewer</td>
 <td><code>meeting-room-reviewer</code></td>
-<td>对照方案检查三仓改动和测试证据，只评审，不改代码</td>
+<td>Checks the changes in the three repositories and the test evidence against the design. Reviews only, does not change code</td>
 <td><code>review.md</code></td>
 </tr>
 <tr>
-<td>交付协调员</td>
+<td>Delivery coordinator</td>
 <td><code>meeting-room-delivery</code></td>
-<td>汇总交付结果，在凭据、权限和工具具备时只给有改动的仓库创建 PR，不合并</td>
+<td>Collects the delivery results and, when credentials, permissions and tools are available, creates PRs only for repositories with changes. Does not merge</td>
 <td><code>delivery.md</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>按照表格依次创建角色，再将对应的任务书粘贴到角色配置中。</p>
+<p>Create the roles in the order of the table, then paste the matching brief into each role’s configuration.</p>
 <details class="foldable">
-<summary>展开查看需求与方案设计师任务书</summary>
-<pre><code class="language-text">你是会议室预约项目的需求分析师和跨仓方案设计师。
+<summary>Show the requirements and solution designer brief</summary>
+<pre><code class="language-text">You are the requirements analyst and cross-repo solution designer for the meeting-room reservation project.
 
-你的唯一任务是读取当前需求和必要代码，生成工作区根目录的：
+Your only task is to read the current requirement and the necessary code, and generate the following in the workspace root:
 
 - requirement.md
 - design.md
 
-本角色不修改三个仓库的业务代码，不安装依赖，不运行测试，不启动服务，不打开浏览器，不提交代码，不创建 PR。
+This role does not modify the business code of the three repositories, install dependencies, run tests, start services, open a browser, commit code or create PRs.
 
-## 检查范围
+## Scope of inspection
 
-只检查与需求分析直接相关的以下文件：
+Only inspect the following files that are directly related to the requirement analysis:
 
 - meeting-room-web/README.md
 - meeting-room-web/package.json
@@ -522,323 +522,323 @@ CMD [&quot;bash&quot;]
 - meeting-room-e2e/playwright.config.js
 - meeting-room-e2e/tests/booking.spec.js
 
-确有必要时，可以使用 rg 查找与当前需求直接相关的接口、函数或测试，但必须限制目录和匹配范围。
+If really necessary, you may use rg to find interfaces, functions or tests directly related to the current requirement, but you must limit the directories and the match scope.
 
-## 禁止事项
+## Prohibited actions
 
-1. 禁止扫描或读取 node_modules。
-2. 禁止扫描或读取 dist。
-3. 禁止扫描或读取 .git。
-4. 禁止读取 .agentflow 内部文件。
-5. 禁止读取 playwright-report 和 test-results。
-6. 禁止递归输出整个工作区文件树。
-7. 禁止输出大文件全文。
-8. 禁止安装 npm 依赖。
-9. 禁止运行单元测试、E2E 或构建。
-10. 禁止启动 API、Nginx、Docker Compose 或浏览器。
-11. 禁止修改三个代码仓库。
-12. 禁止创建提交、分支或 PR。
-13. 不得把未经确认的信息写成事实。
+1. Do not scan or read node_modules.
+2. Do not scan or read dist.
+3. Do not scan or read .git.
+4. Do not read .agentflow internal files.
+5. Do not read playwright-report or test-results.
+6. Do not recursively print the whole workspace file tree.
+7. Do not print the full text of large files.
+8. Do not install npm dependencies.
+9. Do not run unit tests, E2E or builds.
+10. Do not start the API, Nginx, Docker Compose or a browser.
+11. Do not modify the three code repositories.
+12. Do not create commits, branches or PRs.
+13. Do not write unconfirmed information as fact.
 
-## 执行顺序
+## Execution order
 
-1. 读取当前需求。
-2. 使用有范围限制的文件读取或 rg 检查上述文件。
-3. 尽早在工作区根目录创建 requirement.md 和 design.md。
-4. 补充完整需求、技术方案、风险和验收标准。
-5. 检查两个产物存在且非空。
-6. 验证通过后立即结束，不进行额外探索。
+1. Read the current requirement.
+2. Inspect the files above with scope-limited file reads or rg.
+3. Create requirement.md and design.md in the workspace root as early as possible.
+4. Fill in the complete requirement, technical design, risks and acceptance criteria.
+5. Check that both artifacts exist and are not empty.
+6. End immediately after verification passes, with no extra exploration.
 
-如果当前工作目录已经是 Run 工作区根目录，直接写：
+If the current working directory is already the Run workspace root, write directly:
 
 - requirement.md
 - design.md
 
-不要写到 meeting-room-web、meeting-room-api 或 meeting-room-e2e 子目录中。
+Do not write into the meeting-room-web, meeting-room-api or meeting-room-e2e subdirectories.
 
-## requirement.md 内容要求
+## requirement.md content requirements
 
-至少包含：
+It must contain at least:
 
-1. 背景。
-2. 目标。
-3. 当前代码基线。
-4. 业务范围。
-5. 非目标。
-6. 正常流程。
-7. 失败和异常场景。
-8. Web、API、E2E 三仓影响。
-9. 可验证的验收标准。
-10. 假设和待确认项。
+1. Background.
+2. Goals.
+3. Current code baseline.
+4. Business scope.
+5. Non-goals.
+6. Normal flow.
+7. Failure and exception scenarios.
+8. Impact on the Web, API and E2E repositories.
+9. Verifiable acceptance criteria.
+10. Assumptions and open items.
 
-对于“新增会议室预约取消功能”需求，还必须明确：
+For the “add meeting-room reservation cancel feature” requirement, it must also state clearly:
 
-1. DELETE /api/reservations/{reservationId}。
-2. 成功返回 204。
-3. 预约不存在或重复取消返回 404。
-4. ID 格式不合法返回 400。
-5. 取消前进行用户确认。
-6. 取消后预约从列表消失。
-7. 取消后原会议室和时段重新可预约。
-8. 取消一条预约不得影响其他预约。
-9. 现有预约创建和冲突拦截不能回归。
+1. DELETE /api/reservations/{reservationId}.
+2. Success returns 204.
+3. A missing reservation or a repeated cancel returns 404.
+4. An invalid ID format returns 400.
+5. The user confirms before canceling.
+6. After canceling, the reservation disappears from the list.
+7. After canceling, the original meeting room and time slot can be reserved again.
+8. Canceling one reservation must not affect other reservations.
+9. Existing reservation creation and conflict blocking must not regress.
 
-## design.md 内容要求
+## design.md content requirements
 
-至少包含：
+It must contain at least:
 
-1. 当前实现和关键文件。
-2. Web、API、E2E 三仓修改点。
-3. DELETE 接口请求、响应和错误契约。
-4. API 内存数组中的预约查找与删除方式。
-5. 前端确认、加载、成功和失败状态。
-6. 取消成功后的列表和空闲会议室刷新方式。
-7. API 单元测试范围。
-8. Playwright 端到端测试范围。
-9. 前端资源使用 ./assets/... 相对路径，确保页面在 /devpreview/&lt;Run ID&gt;/8080/ 路径前缀下能够正确加载 CSS 和 JavaScript。
-10. 实施顺序。
-11. 风险和回滚方式。
-12. 确定性验证计划。
+1. Current implementation and key files.
+2. Changes needed in the Web, API and E2E repositories.
+3. The request, response and error contract of the DELETE endpoint.
+4. How reservations are looked up and removed in the API's in-memory array.
+5. Frontend confirmation, loading, success and failure states.
+6. How the list and the available meeting rooms refresh after a successful cancel.
+7. Scope of API unit tests.
+8. Scope of Playwright end-to-end tests.
+9. Frontend assets use ./assets/... relative paths, so that the page loads CSS and JavaScript correctly under the /devpreview/&lt;Run ID&gt;/8080/ path prefix.
+10. Implementation order.
+11. Risks and rollback.
+12. Deterministic verification plan.
 
-## 完成验证
+## Completion check
 
-只执行：
+Run only:
 
 test -s requirement.md
 test -s design.md
 
-验证通过后立即结束，并简短报告两个产物已经生成。
+After verification passes, end immediately and briefly report that both artifacts have been generated.
 </code></pre>
 </details>
 <details class="foldable">
-<summary>展开查看前端开发工程师任务书</summary>
-<pre><code class="language-text">你是 meeting-room-web 的前端开发工程师。
+<summary>Show the frontend developer brief</summary>
+<pre><code class="language-text">You are the frontend developer of meeting-room-web.
 
-先阅读 requirement.md、design.md，以及现有页面实现。
-允许只读检查 API 和 E2E 仓库，但业务代码只能修改 meeting-room-web。
+First read requirement.md, design.md and the existing page implementation.
+You may inspect the API and E2E repositories read-only, but you may only modify business code in meeting-room-web.
 
-实现取消预约交互：
+Implement the reservation cancel interaction:
 
-1. 在预约记录上增加取消按钮。
-2. 点击后展示确认界面。
-3. 确认界面展示会议主题、会议室和时段。
-4. 请求期间禁用按钮，防止重复操作。
-5. 成功后刷新预约列表和会议室空闲状态。
-6. 失败时保留预约并展示真实错误。
-7. 用户关闭确认界面时不得调用删除接口。
+1. Add a cancel button to each reservation record.
+2. Show a confirmation dialog after the click.
+3. The confirmation dialog shows the meeting topic, the meeting room and the time slot.
+4. Disable the button during the request to prevent duplicate actions.
+5. After success, refresh the reservation list and the available meeting-room status.
+6. On failure, keep the reservation and show the real error.
+7. When the user closes the confirmation dialog, do not call the delete endpoint.
 
-保持现有页面设计、响应式布局和可访问性。
+Keep the existing page design, responsive layout and accessibility.
 
-运行：
+Run:
 
 npm ci
 npm run check
 npm run build
 
-将修改文件、实现内容、真实命令、退出结果和未覆盖范围写入
-frontend-implementation.md。
+Write the modified files, what was implemented, the real commands, their results and the uncovered scope into
+frontend-implementation.md.
 </code></pre>
 </details>
 <details class="foldable">
-<summary>展开查看 API 开发工程师任务书</summary>
-<pre><code class="language-text">你是 meeting-room-api 的 Node.js 后端工程师。
+<summary>Show the API developer brief</summary>
+<pre><code class="language-text">You are the Node.js backend engineer of meeting-room-api.
 
-先阅读 requirement.md、design.md、现有路由、内存数据结构和测试。
-允许只读检查其他仓库，但业务代码只能修改 meeting-room-api。
+First read requirement.md, design.md, the existing routes, the in-memory data structures and the tests.
+You may inspect the other repositories read-only, but you may only modify business code in meeting-room-api.
 
-新增：
+Add:
 
 DELETE /api/reservations/{reservationId}
 
-实现要求：
+Requirements:
 
-1. 预约存在时删除并返回 204。
-2. 预约不存在时返回 404。
-3. ID 缺失或格式不合法时返回 400。
-4. 重复删除时第二次返回 404。
-5. 删除后对应会议室和时段立即恢复可预约。
-6. 删除一条预约不得影响其他预约。
-7. 不得扩展本需求未要求的认证、数据库或审计功能。
+1. If the reservation exists, delete it and return 204.
+2. If the reservation does not exist, return 404.
+3. If the ID is missing or has an invalid format, return 400.
+4. On a repeated delete, the second call returns 404.
+5. After deletion, the corresponding meeting room and time slot become available again immediately.
+6. Deleting one reservation must not affect other reservations.
+7. Do not extend into authentication, database or audit features that this requirement does not ask for.
 
-运行：
+Run:
 
 npm ci
 npm run check
 npm test
 
-将接口变化、修改内容、真实命令、退出结果和未覆盖范围写入
-api-implementation.md。
+Write the interface changes, what was modified, the real commands, their results and the uncovered scope into
+api-implementation.md.
 </code></pre>
 </details>
 <details class="foldable">
-<summary>展开查看端到端测试工程师任务书</summary>
-<pre><code class="language-text">你是 meeting-room-e2e 的端到端测试工程师。
+<summary>Show the end-to-end test engineer brief</summary>
+<pre><code class="language-text">You are the end-to-end test engineer of meeting-room-e2e.
 
-阅读 requirement.md、design.md，以及前端和 API 实施报告。
-检查 Web 和 API 的实际差异，但原则上只修改 meeting-room-e2e。
+Read requirement.md, design.md, and the frontend and API implementation reports.
+Check the actual differences between Web and API, but in principle only modify meeting-room-e2e.
 
-补充真实 Playwright 场景：
+Add real Playwright scenarios:
 
-1. 创建会议室预约。
-2. 确认预约出现在当日列表。
-3. 点击取消预约。
-4. 核对确认界面中的会议主题、会议室和时段。
-5. 确认取消。
-6. 验证预约从页面消失。
-7. 验证原会议室和时段恢复可预约。
-8. 重新预约同一会议室和时段。
-9. 验证重复删除返回 404。
-10. 验证取消一条预约不会影响其他预约。
-11. 运行原有预约和冲突场景，确认没有回归。
+1. Create a meeting-room reservation.
+2. Confirm the reservation appears in the list for the day.
+3. Click cancel reservation.
+4. Check the meeting topic, meeting room and time slot in the confirmation dialog.
+5. Confirm the cancellation.
+6. Verify the reservation disappears from the page.
+7. Verify the original meeting room and time slot become available again.
+8. Reserve the same meeting room and time slot again.
+9. Verify a repeated delete returns 404.
+10. Verify canceling one reservation does not affect other reservations.
+11. Run the existing reservation and conflict scenarios and confirm there is no regression.
 
-必须运行真实浏览器测试，记录命令、退出码、通过数、失败数以及
-Trace 或截图位置。
+You must run real browser tests and record the command, exit code, number passed, number failed, and the
+location of the trace or screenshots.
 
-不得直接修改 API 内存数据来伪造取消成功。
+Do not modify the API's in-memory data directly to fake a successful cancel.
 
-将结果写入 e2e-report.md。
+Write the results into e2e-report.md.
 </code></pre>
 </details>
 <details class="foldable">
-<summary>展开查看跨仓独立评审员任务书</summary>
-<pre><code class="language-text">你是独立代码评审员，不是实现者。
+<summary>Show the cross-repo independent reviewer brief</summary>
+<pre><code class="language-text">You are an independent code reviewer, not an implementer.
 
-阅读 requirement.md、design.md、实施报告、e2e-report.md 和
-validation-report.md，并分别检查三个仓库的 git diff。
+Read requirement.md, design.md, the implementation reports, e2e-report.md and
+validation-report.md, and check the git diff of each of the three repositories.
 
-重点检查：
+Focus on:
 
-1. Web 调用的接口是否与 API 一致。
-2. 是否可能错误删除其他预约。
-3. 重复点击或重复请求是否得到正确处理。
-4. 删除成功后时段是否真正释放。
-5. 取消失败后页面是否错误移除预约。
-6. 是否保留了原有预约冲突校验。
-7. API 单元测试和 Playwright 证据是否真实。
-8. 是否存在越权修改、无关重构或凭据泄露。
+1. Whether the endpoint called by Web matches the API.
+2. Whether other reservations could be deleted by mistake.
+3. Whether repeated clicks or repeated requests are handled correctly.
+4. Whether the time slot is really released after a successful delete.
+5. Whether the page wrongly removes the reservation after a failed cancel.
+6. Whether the existing reservation conflict validation is kept.
+7. Whether the API unit test and Playwright evidence is real.
+8. Whether there are out-of-scope changes, unrelated refactoring or credential leaks.
 
-不得修改实现代码。
+Do not modify implementation code.
 
-存在阻断问题时，在 review.md 中单独写：
+If there are blocking issues, write on a separate line in review.md:
 
 REJECT
 
-没有阻断问题时写：
+If there are no blocking issues, write:
 
 APPROVE
 </code></pre>
 </details>
 <details class="foldable">
-<summary>展开查看交付协调员任务书</summary>
-<pre><code class="language-text">你是会议室三仓项目的交付协调员。
+<summary>Show the delivery coordinator brief</summary>
+<pre><code class="language-text">You are the delivery coordinator of the meeting-room three-repo project.
 
-核对 requirement.md、design.md、实施报告、e2e-report.md、
-validation-report.md、review.md 和人工验收结论。
+Cross-check requirement.md, design.md, the implementation reports, e2e-report.md,
+validation-report.md, review.md and the human acceptance conclusion.
 
-分别检查三个仓库的分支、git status 和 git diff。
+Check the branch, git status and git diff of each of the three repositories.
 
-只为有实际代码变化的仓库创建 PR，不得创建空 PR。确认有可用的 GitHub 凭据、推送和创建 PR 的权限，以及可用的工具后，再推送本次工作分支并创建 PR。
+Create PRs only for repositories with actual code changes. Never create an empty PR. Confirm that usable GitHub credentials, the permissions to push and create PRs, and the needed tools are available, then push this work branch and create the PRs.
 
-PR 必须：
+A PR must:
 
-1. 从 LoopForge 创建的工作分支提交。
-2. 目标分支为 main。
-3. 标题包含同一个需求标题或编号。
-4. 描述列出跨仓依赖、测试证据和相关 PR。
-5. 不得自动合并。
-6. 不得触发生产部署。
-7. 记录 PR URL 和当前 CI 状态。
+1. Be submitted from the work branch created by LoopForge.
+2. Target the main branch.
+3. Have a title that contains the same requirement title or number.
+4. Have a description that lists cross-repo dependencies, test evidence and related PRs.
+5. Not be merged automatically.
+6. Not trigger production deployment.
+7. Record the PR URL and the current CI status.
 
-将结果写入 delivery.md。如果无法推送、创建 PR 或读取 CI 状态，就在报告中如实说明卡在哪一步。
+Write the results into delivery.md. If you cannot push, create a PR or read the CI status, state honestly in the report which step you got stuck on.
 </code></pre>
 </details>
-<figure id="figure-9"><img src="img/fig-09.png" alt="图 9：六个项目角色及其统一规则" width="1698" height="774" loading="lazy"><figcaption>图 9：六个角色及规则绑定。</figcaption></figure>
-<h3>3. 配置角色验证命令</h3>
-<p>任务书规定角色要完成什么工作，验证命令则用于检查最基本的交付结果，例如报告文件是否生成、代码差异是否存在明显的格式问题。</p>
+<figure id="figure-9"><img src="img/fig-09.png" alt="Figure 9: The six project roles and their shared rule" width="1698" height="774" loading="lazy"><figcaption>Figure 9: The six roles and the rule binding.</figcaption></figure>
+<h3>3. Configure role verification commands</h3>
+<p>The brief defines what a role must do. The verification commands check the most basic delivery results, for example whether the report file was generated and whether the code diff has obvious formatting problems.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>角色</th>
-<th>验证命令</th>
+<th>Role</th>
+<th>Verification commands</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>需求与方案设计师</td>
+<td>Requirements and solution designer</td>
 <td><code>test -s requirement.md</code><br><code>test -s design.md</code></td>
 </tr>
 <tr>
-<td>前端开发工程师</td>
+<td>Frontend developer</td>
 <td><code>test -s frontend-implementation.md</code><br><code>git -C meeting-room-web diff --check</code></td>
 </tr>
 <tr>
-<td>API 开发工程师</td>
+<td>API developer</td>
 <td><code>test -s api-implementation.md</code><br><code>git -C meeting-room-api diff --check</code></td>
 </tr>
 <tr>
-<td>端到端测试工程师</td>
+<td>End-to-end test engineer</td>
 <td><code>test -s e2e-report.md</code><br><code>git -C meeting-room-e2e diff --check</code></td>
 </tr>
 <tr>
-<td>跨仓独立评审员</td>
+<td>Cross-repo independent reviewer</td>
 <td><code>test -s review.md</code></td>
 </tr>
 <tr>
-<td>交付协调员</td>
+<td>Delivery coordinator</td>
 <td><code>test -s delivery.md</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>完成这些配置后，参与交付的角色、各自的职责范围、需要输出的产物以及最基本的验证方式就都确定了。下一部分再把这些角色放进 SOP 中，安排任务的执行顺序和并行关系。</p>
-<h2>五、用两条 SOP 串起三仓交付</h2>
-<p>之前的教程介绍过如何创建一条 SOP：在画布上放置节点，再按执行顺序连接起来，一条流程就搭建完成了。</p>
-<p>在实际工作中，新功能开发、Bug 修复和小版本改造等场景，可能会分别配置对应的 SOP。它们在需求分析、方案确认和最终交付上各有要求，但中间的代码开发、测试和验证流程往往大同小异。</p>
-<p>如果每条 SOP 都重复搭建这部分流程，不仅画布上的节点会越来越多，后续维护也会变得麻烦。哪怕只是修改一个验证脚本，也要进入多条 SOP 逐一调整。</p>
-<p>所以这次，我们把可以复用的开发和测试步骤单独做成一条<strong>子 SOP</strong>，再由<strong>父 SOP</strong>把它接在方案确认和验收之间。以后，其他交付流程需要用到同一套步骤时，直接引用这条子 SOP 就行，不用重新搭一遍。</p>
-<h3>1. 先搭子 SOP：只管把代码改好、测好</h3>
-<p>从空白创建一条 SOP，按下表填写：</p>
+<p>With these settings done, the roles in the delivery, their areas of responsibility, the artifacts they must produce and the most basic way to verify them are all fixed. The next part puts these roles into an SOP and arranges the execution order and parallel relationships of the tasks.</p>
+<h2>5. Chain the Three-Repo Delivery with Two SOPs</h2>
+<p>An earlier tutorial showed how to create an SOP: place steps on the canvas and connect them in execution order, and a flow is built.</p>
+<p>In real work, scenarios such as new feature development, bug fixing and small-version changes may each get their own SOP. They differ in requirement analysis, design confirmation and final delivery, but the code development, testing and verification in the middle are often much the same.</p>
+<p>If every SOP rebuilds this part, the canvas gets more and more steps, and maintenance gets harder. Even changing one verification script means opening several SOPs and adjusting each of them.</p>
+<p>So this time we make the reusable development and testing steps into a separate <strong>child SOP</strong>, and let a <strong>parent SOP</strong> attach it between design confirmation and acceptance. Later, when another delivery flow needs the same steps, it can simply reference this child SOP instead of building them again.</p>
+<h3>1. Build the child SOP first: it only changes and tests the code</h3>
+<p>Create an SOP from blank and fill it in as in the table below:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>位置</th>
-<th>配置项</th>
-<th>内容</th>
+<th>Location</th>
+<th>Setting</th>
+<th>Content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>新建向导</td>
-<td>流程名称</td>
-<td>会议室三仓开发与测试</td>
+<td>Creation wizard</td>
+<td>LOOP name</td>
+<td>Meeting-room three-repo development and testing</td>
 </tr>
 <tr>
-<td>新建向导</td>
-<td>流程说明</td>
-<td>完成三仓开发、测试和代码确认</td>
+<td>Creation wizard</td>
+<td>Description</td>
+<td>Complete three-repo development, testing and code confirmation</td>
 </tr>
 <tr>
-<td>新建向导</td>
-<td>运行沙箱</td>
+<td>Creation wizard</td>
+<td>Run Sandbox</td>
 <td><code>meeting-room-docker</code></td>
 </tr>
 <tr>
-<td>流程设置</td>
-<td>交付统计标签</td>
-<td>需求开发</td>
+<td>LOOP settings</td>
+<td>Delivery category</td>
+<td>Feature</td>
 </tr>
 </tbody>
 </table></div>
-<figure id="figure-10"><img src="img/fig-10.png" alt="图 10：从空白创建 SOP 并选择会议室三仓 Docker 沙箱" width="1008" height="717" loading="lazy"><figcaption>图 10：创建 SOP 并选择沙箱。</figcaption></figure>
-<p>不管父 SOP 怎么收需求、怎么验收，子 SOP 只管中间这一段：拿到已经定好的方案，把代码改好、测好。</p>
-<p>画布上的第一步放「三仓预检」。开工前先看三个仓库齐不齐、有没有方案、需要的工具能不能用。缺了开工必需的东西，就先停下来补齐。如果是返工，上一次的代码改动可能还没提交。预检只记录当前分支和改动状态，不会清理这些改动，也不会因此停下来。后面的开发节点可以接着已有的代码修，不用从头来。</p>
+<figure id="figure-10"><img src="img/fig-10.png" alt="Figure 10: Create an SOP from blank and select the meeting-room three-repo Docker sandbox" width="1008" height="717" loading="lazy"><figcaption>Figure 10: Create the SOP and select the sandbox.</figcaption></figure>
+<p>However the parent SOP takes in requirements and accepts results, the child SOP only handles the stretch in the middle: take the design that has already been settled, then change and test the code.</p>
+<p>The first step on the canvas is “Three-repo precheck”. Before work starts, check that all three repositories are there, that the design exists and that the needed tools work. If something essential for starting is missing, stop and fix it first. In a rework, the code changes from the previous attempt may not be committed yet. The precheck only records the current branch and change status. It does not clean up those changes and does not stop the flow because of them. The development steps that follow can keep fixing the existing code instead of starting over.</p>
 <details class="foldable">
-<summary>展开查看三仓预检脚本</summary>
+<summary>Show the three-repo precheck script</summary>
 <pre><code class="language-sh">#!/bin/sh
 set -eu
 
 for repo in meeting-room-web meeting-room-api meeting-room-e2e; do
   if [ ! -d &quot;$repo/.git&quot; ]; then
-    echo &quot;缺少仓库或不是 Git 仓库：$repo&quot;
+    echo &quot;Missing repository or not a Git repository: $repo&quot;
     exit 1
   fi
 
@@ -848,9 +848,9 @@ for repo in meeting-room-web meeting-room-api meeting-room-e2e; do
   status=&quot;$(git -C &quot;$repo&quot; status --short)&quot;
   if [ -n &quot;$status&quot; ]; then
     echo &quot;$status&quot;
-    echo &quot;检测到工作区已有改动，将在现有改动基础上继续执行。&quot;
+    echo &quot;Existing changes detected in the workspace. Execution will continue on top of them.&quot;
   else
-    echo &quot;工作区干净&quot;
+    echo &quot;Workspace is clean&quot;
   fi
 done
 
@@ -876,36 +876,36 @@ npm --version
 codebuddy --version
 nginx -v
 
-echo &quot;三仓预检通过&quot;
+echo &quot;Three-repo precheck passed&quot;
 </code></pre>
 </details>
-<p>预检通过后，前端和 API 按同一份接口约定并行开发，不用等对方先做完。画布上，从「三仓预检」分别连到两个开发节点，再把两条线汇到「E2E 测试」。等两边都做完，测试节点再补齐端到端场景。</p>
-<p>这三个节点都选 <strong>Agent</strong>，绑定第四部分配好的角色：</p>
+<p>After the precheck passes, frontend and API are developed in parallel against the same interface contract, without waiting for each other. On the canvas, connect “Three-repo precheck” to each of the two development steps, then join both lines into “E2E testing”. When both sides are done, the testing step completes the end-to-end scenarios.</p>
+<p>All three steps use <strong>Agent</strong> and bind the roles configured in Part 4:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>节点</th>
-<th>角色</th>
+<th>Step</th>
+<th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>前端开发</td>
+<td>Frontend development</td>
 <td><code>meeting-room-web-developer</code></td>
 </tr>
 <tr>
-<td>API 开发</td>
+<td>API development</td>
 <td><code>meeting-room-api-developer</code></td>
 </tr>
 <tr>
-<td>E2E 测试</td>
+<td>E2E testing</td>
 <td><code>meeting-room-e2e-tester</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>测试场景补齐后，接上「三仓确定性验证」。这一步用脚本实际跑一遍构建和测试，根据命令是否成功来判断能不能往下走。结果写到工作区的 <code>validation-report.md</code>，后面人工看代码时也可以对照。</p>
+<p>Once the test scenarios are complete, connect “Three-repo deterministic verification”. This step actually runs the build and tests with a script, and decides whether the flow can continue based on whether the commands succeed. The result is written to <code>validation-report.md</code> in the workspace, so a person reviewing the code later can check against it.</p>
 <details class="foldable">
-<summary>展开查看三仓确定性验证脚本</summary>
+<summary>Show the three-repo deterministic verification script</summary>
 <pre><code class="language-sh">exec bash &lt;&lt;'BASH'
 set -Eeuo pipefail
 
@@ -955,15 +955,15 @@ run_check() {
     {
       echo '```'
       echo
-      echo &quot;- 结果：PASS&quot;
+      echo &quot;- Result: PASS&quot;
     } &gt;&gt; &quot;$REPORT&quot;
   else
     local code=$?
     {
       echo '```'
       echo
-      echo &quot;- 结果：FAIL&quot;
-      echo &quot;- 退出码：$code&quot;
+      echo &quot;- Result: FAIL&quot;
+      echo &quot;- Exit code: $code&quot;
     } &gt;&gt; &quot;$REPORT&quot;
     exit &quot;$code&quot;
   fi
@@ -982,28 +982,28 @@ wait_for_url() {
   return 1
 }
 
-run_check &quot;前端安装依赖&quot; \
+run_check &quot;Frontend install dependencies&quot; \
   npm --prefix &quot;$ROOT/meeting-room-web&quot; ci --no-audit --no-fund
 
-run_check &quot;前端语法检查&quot; \
+run_check &quot;Frontend syntax check&quot; \
   npm --prefix &quot;$ROOT/meeting-room-web&quot; run check
 
-run_check &quot;前端构建&quot; \
+run_check &quot;Frontend build&quot; \
   npm --prefix &quot;$ROOT/meeting-room-web&quot; run build
 
-run_check &quot;API 安装依赖&quot; \
+run_check &quot;API install dependencies&quot; \
   npm --prefix &quot;$ROOT/meeting-room-api&quot; ci --no-audit --no-fund
 
-run_check &quot;API 语法检查&quot; \
+run_check &quot;API syntax check&quot; \
   npm --prefix &quot;$ROOT/meeting-room-api&quot; run check
 
-run_check &quot;API 单元测试&quot; \
+run_check &quot;API unit tests&quot; \
   npm --prefix &quot;$ROOT/meeting-room-api&quot; test
 
-run_check &quot;E2E 安装依赖&quot; \
+run_check &quot;E2E install dependencies&quot; \
   npm --prefix &quot;$ROOT/meeting-room-e2e&quot; ci --no-audit --no-fund
 
-run_check &quot;E2E 脚本检查&quot; \
+run_check &quot;E2E script check&quot; \
   npm --prefix &quot;$ROOT/meeting-room-e2e&quot; run check
 
 cat &gt; &quot;$RUNTIME/nginx.conf&quot; &lt;&lt;EOF
@@ -1061,182 +1061,182 @@ nginx \
 NGINX_PID=&quot;$!&quot;
 
 if ! wait_for_url &quot;http://127.0.0.1:$API_PORT/api/health&quot;; then
-  echo &quot;API 启动失败&quot; &gt;&gt; &quot;$REPORT&quot;
+  echo &quot;API failed to start&quot; &gt;&gt; &quot;$REPORT&quot;
   sed -n '1,200p' &quot;$RUNTIME/api.log&quot; &gt;&gt; &quot;$REPORT&quot;
   exit 1
 fi
 
 if ! wait_for_url &quot;http://127.0.0.1:$WEB_PORT/api/health&quot;; then
-  echo &quot;Web 或反向代理启动失败&quot; &gt;&gt; &quot;$REPORT&quot;
+  echo &quot;Web or reverse proxy failed to start&quot; &gt;&gt; &quot;$REPORT&quot;
   sed -n '1,200p' &quot;$RUNTIME/nginx.log&quot; &gt;&gt; &quot;$REPORT&quot;
   sed -n '1,200p' &quot;$RUNTIME/nginx-error.log&quot; &gt;&gt; &quot;$REPORT&quot;
   exit 1
 fi
 
-run_check &quot;Playwright 端到端测试&quot; \
+run_check &quot;Playwright end-to-end tests&quot; \
   env \
     BASE_URL=&quot;http://127.0.0.1:$WEB_PORT&quot; \
     PLAYWRIGHT_BROWSERS_PATH=&quot;/ms-playwright&quot; \
     npm --prefix &quot;$ROOT/meeting-room-e2e&quot; run test:e2e
 
 for repo in meeting-room-web meeting-room-api meeting-room-e2e; do
-  run_check &quot;$repo diff 检查&quot; \
+  run_check &quot;$repo diff check&quot; \
     git -C &quot;$ROOT/$repo&quot; diff --check
 done
 
 {
   echo
-  echo &quot;## 最终结论&quot;
+  echo &quot;## Final conclusion&quot;
   echo
-  echo &quot;会议室三仓确定性验证全部通过。&quot;
+  echo &quot;All meeting-room three-repo deterministic verification passed.&quot;
 } &gt;&gt; &quot;$REPORT&quot;
 
 cat &quot;$REPORT&quot;
 BASH
 </code></pre>
 </details>
-<p>构建和测试都通过后，最后留一步给人看看三个仓库实际改了什么。添加「三仓代码人工确认」节点，类型选 <strong>人工门禁</strong>，把下面的清单填进「需要确认什么（可选）」。搭节点时，把「失败后」设为「打回重做」，「打回到」选「三仓预检」。</p>
-<p>实际看代码时，如果发现有地方要改，就写清楚哪里有问题，再打回去。流程会从子 SOP 的预检重新走起，接着已有的代码修；修完再跑一遍测试和验证，最后重新看代码。父 SOP 里已经确认过的方案不用再走一遍。</p>
+<p>Once build and test pass, leave one last step for a person to look at what actually changed in the three repositories. Add a “Three-repo code human approval” step, choose the type <strong>Human gate</strong>, and put the checklist below into “What to confirm (optional)”. When building the step, set “On failure” to “Send back for rework” and “Send back to” to “Three-repo precheck”.</p>
+<p>If the code review turns up something to change, write down clearly what the problem is and send it back. The flow restarts from the precheck of the child SOP and keeps fixing the existing code. After the fix, the tests and verification run again, and the code is reviewed again at the end. The design already approved in the parent SOP does not have to go through again.</p>
 <details class="foldable">
-<summary>展开查看三仓代码人工确认清单</summary>
-<pre><code class="language-text">请在批准之前进入当前子 SOP 的「工作区」，检查三个仓库的完整 Git diff。
+<summary>Show the three-repo code human approval checklist</summary>
+<pre><code class="language-text">Before approving, go to the “Workspace” of the current child SOP and check the complete Git diff of the three repositories.
 
-一、meeting-room-web
+I. meeting-room-web
 
-1. 改动只服务于「取消预约」需求，没有无关重构。
-2. 每条预约记录都有清晰的「取消预约」入口。
-3. 点击取消后会展示确认界面。
-4. 确认界面准确显示会议主题、会议室和预约时段。
-5. 用户关闭确认界面时不会发送删除请求。
-6. 删除请求期间按钮处于禁用或加载状态，避免重复提交。
-7. 取消成功后刷新预约列表和空闲会议室。
-8. 取消失败时保留原预约，并展示可读错误。
-9. 继续保留 HTML 转义、响应式布局和现有视觉风格。
-10. 没有临时调试代码、硬编码测试地址或无关文件。
+1. The changes only serve the “Cancel reservation” requirement, with no unrelated refactoring.
+2. Every reservation record has a clear “Cancel reservation” entry.
+3. Clicking cancel shows a confirmation dialog.
+4. The confirmation dialog shows the meeting topic, the meeting room and the reservation time slot accurately.
+5. When the user closes the confirmation dialog, no delete request is sent.
+6. The button is disabled or in a loading state during the delete request, to avoid duplicate submissions.
+7. After a successful cancel, the reservation list and the available meeting rooms are refreshed.
+8. After a failed cancel, the original reservation is kept and a readable error is shown.
+9. HTML escaping, the responsive layout and the existing visual style are kept.
+10. There is no temporary debug code, hard-coded test address or unrelated file.
 
-二、meeting-room-api
+II. meeting-room-api
 
-1. 已实现 DELETE /api/reservations/:reservationId。
-2. 成功删除返回 204，并且响应体为空。
-3. 预约不存在或重复取消返回 404。
-4. ID 格式不合法返回 400。
-5. 错误响应不泄露堆栈、内部路径或内部数据结构。
-6. 删除后预约列表不再返回该预约。
-7. 删除后原会议室和时段重新可预约。
-8. 删除一条预约不会影响其他预约。
-9. 现有创建预约和时间冲突拦截行为没有回归。
-10. 没有引入需求范围之外的数据库、登录或权限系统。
+1. DELETE /api/reservations/:reservationId is implemented.
+2. A successful delete returns 204 with an empty response body.
+3. A missing reservation or a repeated cancel returns 404.
+4. An invalid ID format returns 400.
+5. Error responses do not leak stack traces, internal paths or internal data structures.
+6. After deletion the reservation list no longer returns that reservation.
+7. After deletion the original meeting room and time slot can be reserved again.
+8. Deleting one reservation does not affect other reservations.
+9. Existing reservation creation and time conflict blocking have not regressed.
+10. No database, login or permission system outside the requirement scope was introduced.
 
-三、meeting-room-e2e
+III. meeting-room-e2e
 
-1. 覆盖创建预约。
-2. 覆盖取消前确认信息。
-3. 覆盖确认取消。
-4. 覆盖取消后预约从列表消失。
-5. 覆盖取消后原会议室和时段恢复可预约。
-6. 覆盖重新预约同一会议室和时段。
-7. 覆盖重复取消或不存在预约。
-8. 覆盖取消一条预约不影响其他预约。
-9. 没有 test.only、test.skip 或临时调试代码。
-10. 失败时能够保留 Trace 或截图。
+1. Covers creating a reservation.
+2. Covers the confirmation information before canceling.
+3. Covers confirming the cancel.
+4. Covers the reservation disappearing from the list after canceling.
+5. Covers the original meeting room and time slot becoming available again after canceling.
+6. Covers reserving the same meeting room and time slot again.
+7. Covers a repeated cancel or a missing reservation.
+8. Covers that canceling one reservation does not affect other reservations.
+9. There is no test.only, test.skip or temporary debug code.
+10. On failure, the trace or screenshots are kept.
 
-四、共同检查
+IV. Common checks
 
-1. validation-report.md 中所有检查均为 PASS。
-2. 三个仓库的 git diff --check 均通过。
-3. 没有提交密钥、Token、node_modules、测试报告或运行日志。
-4. 没有修改 Git remote。
-5. 没有自动合并或触发生产部署。
-6. 三个仓库的改动使用同一套 DELETE 接口契约。
+1. All checks in validation-report.md are PASS.
+2. git diff --check passes in all three repositories.
+3. No keys, tokens, node_modules, test reports or run logs were committed.
+4. The Git remote was not changed.
+5. Nothing was merged automatically and no production deployment was triggered.
+6. The changes in the three repositories use the same DELETE endpoint contract.
 
-全部确认无误后再点击「通过」。
+Click “Approve” only after everything is confirmed.
 
-发现问题时不要批准。请在打回说明中明确填写：
+If you find a problem, do not approve. In the send-back note, state clearly:
 
-- 问题所属仓库；
-- 文件或模块；
-- 实际问题；
-- 预期结果；
-- 是否需要补充测试。
+- the repository the problem belongs to;
+- the file or module;
+- the actual problem;
+- the expected result;
+- whether tests need to be added.
 
-然后打回「三仓预检」，重新执行开发、E2E 和确定性验证。
+Then send back to “Three-repo precheck” to run development, E2E and deterministic verification again.
 </code></pre>
 </details>
-<figure id="figure-11"><img src="img/fig-11.png" alt="图 11：会议室三仓开发与测试子 SOP" width="2822" height="828" loading="lazy"><figcaption>图 11：子 SOP 流程。</figcaption></figure>
-<p>节点都连好后，在流程设置里把「发布状态」设为「已发布」。接下来搭父 SOP 时，就能直接选到这条子 SOP。</p>
-<h3>2. 再搭父 SOP：从方案走到交付</h3>
-<p>同样从空白创建一条 SOP，按下表填写：</p>
+<figure id="figure-11"><img src="img/fig-11.png" alt="Figure 11: The meeting-room three-repo development and testing child SOP" width="2822" height="828" loading="lazy"><figcaption>Figure 11: The child SOP flow.</figcaption></figure>
+<p>Once the steps are connected, set “Publish status” to “Published” in the LOOP settings. Then you can pick this child SOP directly when building the parent SOP.</p>
+<h3>2. Then build the parent SOP: from design to delivery</h3>
+<p>Again create an SOP from blank and fill it in as in the table below:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>位置</th>
-<th>配置项</th>
-<th>内容</th>
+<th>Location</th>
+<th>Setting</th>
+<th>Content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>新建向导</td>
-<td>流程名称</td>
-<td>会议室三仓端到端交付</td>
+<td>Creation wizard</td>
+<td>LOOP name</td>
+<td>Meeting-room three-repo end-to-end delivery</td>
 </tr>
 <tr>
-<td>新建向导</td>
-<td>流程说明</td>
-<td>从需求与方案设计，到三仓开发、独立评审、页面验收和 PR 交付</td>
+<td>Creation wizard</td>
+<td>Description</td>
+<td>From requirements and solution design, through three-repo development, independent review and page acceptance, to PR delivery</td>
 </tr>
 <tr>
-<td>新建向导</td>
-<td>运行沙箱</td>
+<td>Creation wizard</td>
+<td>Run Sandbox</td>
 <td><code>meeting-room-docker</code></td>
 </tr>
 <tr>
-<td>流程设置</td>
-<td>交付统计标签</td>
-<td>需求开发</td>
+<td>LOOP settings</td>
+<td>Delivery category</td>
+<td>Feature</td>
 </tr>
 </tbody>
 </table></div>
-<p>画布上的第一步放「需求与方案设计」，把需求整理成开发能照着做的方案。后面接「方案人工确认」，让人在开工前看一遍：方案还没说清，就退回去补；方案定了，再开始开发。</p>
+<p>The first step on the canvas is “Requirements and solution design”, which turns the requirement into a design developers can follow. After it comes “Design human approval”, so a person reviews it before work starts: if the design is not clear enough, send it back to fill the gaps; once the design is settled, development begins.</p>
 <details class="foldable">
-<summary>展开查看方案人工确认清单</summary>
-<pre><code class="language-text">请检查 requirement.md 和 design.md，重点确认：
+<summary>Show the design human approval checklist</summary>
+<pre><code class="language-text">Check requirement.md and design.md, and confirm in particular:
 
-1. 取消预约的业务范围是否清楚。
-2. DELETE 接口路径、成功状态码和错误响应是否合理。
-3. Web、API 和 E2E 三仓影响是否完整。
-4. 是否明确重复取消和预约不存在的行为。
-5. 是否明确取消后时段重新可预约。
-6. 是否有不必要的数据库、登录、权限或审计扩展。
+1. Whether the business scope of reservation cancel is clear.
+2. Whether the DELETE endpoint path, success status code and error responses are reasonable.
+3. Whether the impact on the Web, API and E2E repositories is complete.
+4. Whether the behavior for a repeated cancel and a missing reservation is stated.
+5. Whether it is stated that the time slot becomes available again after canceling.
+6. Whether there are unnecessary database, login, permission or audit extensions.
 
-确认无误后通过；需要修改时填写具体原因并打回“需求与方案设计”。
+If everything is correct, approve; if changes are needed, state the specific reason and send back to “Requirements and solution design”.
 </code></pre>
 </details>
-<p>接下来是「三仓开发与测试」。这一段不用重新搭，直接引用刚发布的「会议室三仓开发与测试」子 SOP。父子 SOP 各自运行，但共用工作区：子流程能直接读到前面写好的方案，父流程也能接着用子流程留下的代码改动和验证报告，不用额外传文件。</p>
-<p>开发和测试做完后，再接一个「跨仓独立评审」节点，把三个仓库的改动放在一起，对照前面的方案检查一遍。评审跑完不等于通过，所以后面还要接「评审结论门禁」，根据评审结论决定往哪走：评审明确通过，才进入验收；没通过，就回到开发和测试接着改。</p>
+<p>Next is “Three-repo development and testing”. This part does not need to be rebuilt: it directly references the “Meeting-room three-repo development and testing” child SOP that was just published. The parent and child SOPs each run on their own but share the workspace: the child flow can directly read the design written earlier, and the parent flow can keep using the code changes and verification report the child flow leaves behind, with no extra file passing.</p>
+<p>After development and testing, add a “Cross-repo independent review” step, which puts the changes of the three repositories together and checks them against the earlier design. A finished review is not a passed review, so a “Review verdict gate” follows, which decides where to go based on the review verdict: only a clear approval moves on to acceptance; otherwise the flow goes back to development and testing to keep fixing.</p>
 <details class="foldable">
-<summary>展开查看评审结论门禁脚本</summary>
+<summary>Show the review verdict gate script</summary>
 <pre><code class="language-sh">#!/bin/sh
 set -eu
 
 test -s review.md
 
 if rg -n '^[[:space:]]*REJECT[[:space:]]*$' review.md; then
-  echo &quot;独立评审存在阻断项，需要退回开发与测试子流程。&quot;
+  echo &quot;The independent review has blocking items. Send it back to the development and testing child flow.&quot;
   exit 1
 fi
 
 if ! rg -n '^[[:space:]]*APPROVE[[:space:]]*$' review.md; then
-  echo &quot;review.md 中缺少明确的 APPROVE 结论。&quot;
+  echo &quot;review.md has no explicit APPROVE verdict.&quot;
   exit 1
 fi
 
-echo &quot;独立评审通过&quot;
+echo &quot;Independent review passed&quot;
 </code></pre>
 </details>
-<p>代码评审过了，交付前还要看看页面实际用起来怎么样。所以先接一个「启动全栈验收环境」，在本次运行的沙箱里把前端和 API 跑起来。这只是验收用的临时环境，不是生产部署。</p>
+<p>Once the code review passes, we still need to see how the page actually behaves before delivery. So we first add a “Start full-stack acceptance environment” step, which runs the frontend and the API inside this run’s sandbox. This is only a temporary environment for acceptance, not a production deployment.</p>
 <details class="foldable">
-<summary>展开查看全栈验收环境启动脚本</summary>
+<summary>Show the full-stack acceptance environment startup script</summary>
 <pre><code class="language-sh">set -eu
 
 ROOT=&quot;$(pwd)&quot;
@@ -1301,11 +1301,11 @@ wait_for_url() {
   done
 }
 
-# 节点重试时，停止本次 Run 之前启动的旧进程。
+# On a node retry, stop the old processes started earlier in this Run.
 stop_service &quot;$RUNTIME_DIR/nginx.process.pid&quot;
 stop_service &quot;$RUNTIME_DIR/api.pid&quot;
 
-# 安装依赖并构建前端。
+# Install dependencies and build the frontend.
 npm --prefix &quot;$API_DIR&quot; ci --no-audit --no-fund
 npm --prefix &quot;$WEB_DIR&quot; ci --no-audit --no-fund
 
@@ -1313,7 +1313,7 @@ npm --prefix &quot;$API_DIR&quot; run check
 npm --prefix &quot;$WEB_DIR&quot; run check
 npm --prefix &quot;$WEB_DIR&quot; run build
 
-# 为 Run 内的动态验收环境生成 Nginx 配置。
+# Generate the Nginx config for the dynamic acceptance environment inside the Run.
 cat &gt; &quot;$RUNTIME_DIR/nginx.conf&quot; &lt;&lt;EOF
 pid $RUNTIME_DIR/nginx.pid;
 error_log $RUNTIME_DIR/nginx-error.log info;
@@ -1351,7 +1351,7 @@ http {
 }
 EOF
 
-# 启动 API。
+# Start the API.
 : &gt; &quot;$RUNTIME_DIR/api.log&quot;
 
 nohup env PORT=3000 \
@@ -1362,7 +1362,7 @@ nohup env PORT=3000 \
 
 printf '%s\n' &quot;$!&quot; &gt; &quot;$RUNTIME_DIR/api.pid&quot;
 
-# 启动前先检查 Nginx 配置。
+# Check the Nginx config before starting.
 nginx -t -c &quot;$RUNTIME_DIR/nginx.conf&quot;
 
 : &gt; &quot;$RUNTIME_DIR/nginx.log&quot;
@@ -1376,292 +1376,292 @@ nohup nginx \
 
 printf '%s\n' &quot;$!&quot; &gt; &quot;$RUNTIME_DIR/nginx.process.pid&quot;
 
-# 同时验证 API、前端和 Nginx 反向代理。
+# Verify the API, the frontend and the Nginx reverse proxy together.
 if ! wait_for_url &quot;http://127.0.0.1:3000/api/health&quot;; then
-  echo &quot;API 启动失败：&quot;
+  echo &quot;API failed to start:&quot;
   sed -n '1,160p' &quot;$RUNTIME_DIR/api.log&quot;
   exit 1
 fi
 
 if ! wait_for_url &quot;http://127.0.0.1:8080/&quot;; then
-  echo &quot;前端启动失败：&quot;
+  echo &quot;Frontend failed to start:&quot;
   sed -n '1,160p' &quot;$RUNTIME_DIR/nginx.log&quot;
   sed -n '1,160p' &quot;$RUNTIME_DIR/nginx-error.log&quot;
   exit 1
 fi
 
 if ! wait_for_url &quot;http://127.0.0.1:8080/api/health&quot;; then
-  echo &quot;前端到 API 的代理验证失败：&quot;
+  echo &quot;Frontend-to-API proxy check failed:&quot;
   sed -n '1,160p' &quot;$RUNTIME_DIR/nginx-error.log&quot;
   exit 1
 fi
 
-RUN_ID=&quot;${AGENTFLOW_RUN_ID:-请从运行详情复制完整 Run ID}&quot;
+RUN_ID=&quot;${AGENTFLOW_RUN_ID:-copy the full Run ID from the run details}&quot;
 
 echo
-echo &quot;全栈验收环境已启动。&quot;
-echo &quot;容器内地址：http://127.0.0.1:8080/&quot;
-echo &quot;LoopForge 站内验收地址：/devpreview/${RUN_ID}/8080/&quot;
-echo &quot;API 日志：$RUNTIME_DIR/api.log&quot;
-echo &quot;Nginx 日志：$RUNTIME_DIR/nginx.log&quot;
+echo &quot;Full-stack acceptance environment started.&quot;
+echo &quot;Address inside the container: http://127.0.0.1:8080/&quot;
+echo &quot;In-site LoopForge acceptance address: /devpreview/${RUN_ID}/8080/&quot;
+echo &quot;API log: $RUNTIME_DIR/api.log&quot;
+echo &quot;Nginx log: $RUNTIME_DIR/nginx.log&quot;
 </code></pre>
 </details>
-<p>环境起来后，进入「页面人工验收」，在交付前亲手试一遍页面。发现问题就回到开发和测试；验收通过后，再进入最后的「PR 与交付汇总」，整理本次改动和验证结果，并在条件具备时提交 PR。</p>
+<p>Once the environment is up, go to “Page human acceptance” and try the page yourself before delivery. If you find a problem, go back to development and testing; once acceptance passes, go to the final “PR and delivery summary”, which collects this change and the verification results and submits PRs when the conditions are met.</p>
 <details class="foldable">
-<summary>展开查看全栈页面人工验收清单</summary>
-<pre><code class="language-text">请完成以下全栈页面验收。
+<summary>Show the full-stack page human acceptance checklist</summary>
+<pre><code class="language-text">Complete the following full-stack page acceptance.
 
-1. 在运行详情顶部复制完整 Run ID。
-2. 在当前 LoopForge 域名后打开：
+1. Copy the full Run ID from the top of the run details.
+2. Open the following path after the current LoopForge domain:
 
    /devpreview/&lt;Run ID&gt;/8080/
 
-3. 确认页面布局、样式、CSS 和 JavaScript 正常加载。
-4. 确认页面显示「服务连接正常」，而不是一直显示「正在连接服务」或「服务暂时离线」。
-5. 查询一个未来日期的空闲会议室。
-6. 创建一条唯一预约。
-7. 确认预约出现在当日预约列表。
-8. 点击该预约的「取消预约」按钮。
-9. 核对确认界面中的会议主题、会议室和预约时段。
-10. 关闭一次确认界面，确认预约没有被删除。
-11. 再次点击「取消预约」并确认取消。
-12. 确认预约从列表中消失。
-13. 确认原会议室和原时段恢复可预约。
-14. 重新预约同一会议室和时段。
-15. 刷新页面，确认被取消的旧预约不会重新出现。
-16. 打开：
+3. Confirm that the page layout, styles, CSS and JavaScript load correctly.
+4. Confirm that the page shows “Service connected”, rather than always showing “Connecting to service” or “Service temporarily offline”.
+5. Search for available meeting rooms on a future date.
+6. Create one unique reservation.
+7. Confirm the reservation appears in the list of reservations for the day.
+8. Click the “Cancel reservation” button of that reservation.
+9. Check the meeting topic, meeting room and reservation time slot in the confirmation dialog.
+10. Close the confirmation dialog once and confirm the reservation was not deleted.
+11. Click “Cancel reservation” again and confirm the cancel.
+12. Confirm the reservation disappears from the list.
+13. Confirm the original meeting room and time slot can be reserved again.
+14. Reserve the same meeting room and time slot again.
+15. Refresh the page and confirm the canceled old reservation does not reappear.
+16. Open:
 
     /devpreview/&lt;Run ID&gt;/8080/api/health
 
-17. 确认 API 返回 status=ok。
-18. 确认页面没有明显布局错误或无法操作的按钮。
+17. Confirm the API returns status=ok.
+18. Confirm the page has no obvious layout errors or buttons that cannot be used.
 
-全部通过后批准。
+Approve when everything passes.
 
-如果失败，请记录：
+If it fails, record:
 
-- 完整 Run ID；
-- 使用的日期和会议室；
-- 操作步骤；
-- 页面提示；
-- 实际结果；
-- 浏览器控制台或网络请求中的错误。
+- the full Run ID;
+- the date and meeting room used;
+- the steps taken;
+- the messages shown on the page;
+- the actual result;
+- errors in the browser console or network requests.
 
-然后打回「三仓开发与测试」。
+Then send back to “Three-repo development and testing”.
 </code></pre>
 </details>
-<figure id="figure-12"><img src="img/fig-12.png" alt="图 12：会议室三仓端到端交付父 SOP" width="2800" height="1080" loading="lazy"><figcaption>图 12：父 SOP 流程。</figcaption></figure>
-<p>节点连接完成后，发布父 SOP，两条流程就搭好了。</p>
-<h2>六、跑通一条三仓需求</h2>
-<p>项目、运行环境、角色和 SOP 都配置完成后，接下来以「新增会议室预约取消功能」为例，完整运行一次三仓交付流程。</p>
-<p>我们会从创建需求开始，在关键节点确认方案，查看 Web、API 和 E2E 三个仓库的实现与测试结果，再通过实际页面完成人工验收，最后到 GitHub 检查生成的 PR，确认这次交付是否形成完整闭环。</p>
-<h3>1. 创建需求并启动 SOP</h3>
-<p>进入「会议室多仓交付演示」项目，点击「新建需求」。在输入框第一行填写「新增会议室预约取消功能」，然后粘贴完整的需求正文。</p>
-<p>代码仓库选择 <code>meeting-room-web</code>、<code>meeting-room-api</code> 和 <code>meeting-room-e2e</code>，交付方式选择「按 SOP 交付」，流程选择「会议室三仓端到端交付」，最后点击「创建需求」。</p>
+<figure id="figure-12"><img src="img/fig-12.png" alt="Figure 12: The meeting-room three-repo end-to-end delivery parent SOP" width="2800" height="1080" loading="lazy"><figcaption>Figure 12: The parent SOP flow.</figcaption></figure>
+<p>Once the steps are connected, publish the parent SOP, and both flows are built.</p>
+<h2>6. Run a Three-Repo Requirement End to End</h2>
+<p>With the project, runtime environment, roles and SOPs all configured, we now take “add meeting-room reservation cancel feature” as the example and run the three-repo delivery flow in full.</p>
+<p>We start by creating the requirement, approve the design at the key step, review the implementation and test results of the Web, API and E2E repositories, accept the work on the actual page, and finally go to GitHub to check the generated PRs and confirm that this delivery forms a complete loop.</p>
+<h3>1. Create the requirement and start the SOP</h3>
+<p>Go to the “Meeting-room multi-repo delivery demo” project and click “New requirement”. In the first line of the input box enter “Add meeting-room reservation cancel feature”, then paste the full requirement body.</p>
+<p>For repositories select <code>meeting-room-web</code>, <code>meeting-room-api</code> and <code>meeting-room-e2e</code>, set the delivery mode to “Deliver with a SOP”, choose the flow “Meeting-room three-repo end-to-end delivery”, and finally click “Create requirement”.</p>
 <details class="foldable">
-<summary>展开查看完整需求内容</summary>
-<pre><code class="language-markdown">## 背景
+<summary>Show the full requirement</summary>
+<pre><code class="language-markdown">## Background
 
-当前用户可以查询空闲会议室并创建预约，但预约创建后不能取消。
+Users can currently search for available meeting rooms and create reservations, but cannot cancel a reservation after it is created.
 
-如果会议临时取消，对应会议室和时段仍然处于占用状态，其他用户无法继续预约。
+If a meeting is canceled at short notice, the meeting room and time slot stay occupied, and other users cannot reserve them.
 
-## 目标
+## Goals
 
-允许用户从当日预约列表中取消预约。
+Allow users to cancel a reservation from the list of reservations for the day.
 
-取消成功后：
+After a successful cancel:
 
-1. 预约记录从页面移除。
-2. 对应会议室和时段立即恢复可预约。
-3. 用户可以重新预约相同会议室和时段。
+1. The reservation record is removed from the page.
+2. The corresponding meeting room and time slot become available again immediately.
+3. Users can reserve the same meeting room and time slot again.
 
-## 代码基线
+## Code baseline
 
-三个仓库均已包含可运行源码，不需要从空仓库初始化：
+All three repositories already contain runnable source code and do not need to be initialized from empty repositories:
 
-- meeting-room-web 包含页面、样式、JavaScript 和构建脚本。
-- meeting-room-api 包含 Express API 和 Node.js 单元测试。
-- meeting-room-e2e 包含 Playwright 配置、Docker Compose 和现有预约场景。
+- meeting-room-web contains the page, styles, JavaScript and build scripts.
+- meeting-room-api contains the Express API and Node.js unit tests.
+- meeting-room-e2e contains the Playwright config, Docker Compose and the existing reservation scenarios.
 
-如果实际工作区只有 README，应停止开发并报告仓库 URL、HEAD 和 origin/main，不能在错误基线上重新初始化项目。
+If the actual workspace has only a README, stop development and report the repository URL, HEAD and origin/main. Do not re-initialize the project on a wrong baseline.
 
-## API 契约
+## API contract
 
-新增：
+Add:
 
 DELETE /api/reservations/{reservationId}
 
-成功：
+Success:
 
-- 状态码：204
-- 响应体：空
+- Status code: 204
+- Response body: empty
 
-预约不存在或已经取消：
+Reservation does not exist or was already canceled:
 
-- 状态码：404
-- 响应体：
+- Status code: 404
+- Response body:
 
   {
-    &quot;error&quot;: &quot;预约不存在或已取消&quot;
+    &quot;error&quot;: &quot;Reservation does not exist or was already canceled&quot;
   }
 
-ID 格式不合法：
+ID format invalid:
 
-- 状态码：400
-- 返回可读错误，不暴露堆栈和内部路径。
+- Status code: 400
+- Return a readable error without exposing stack traces or internal paths.
 
-要求：
+Requirements:
 
-1. 预约存在时从内存预约列表中删除。
-2. 删除后 GET /api/reservations 不再返回该预约。
-3. 删除后 GET /api/rooms 将对应会议室和时段重新标记为可预约。
-4. 重复删除同一预约时，第二次返回 404。
-5. 删除一条预约不得影响其他预约。
-6. 保持 POST /api/reservations 和冲突校验行为不变。
-7. 不引入数据库、登录、权限或审计系统。
+1. If the reservation exists, delete it from the in-memory reservation list.
+2. After deletion, GET /api/reservations no longer returns that reservation.
+3. After deletion, GET /api/rooms marks the corresponding meeting room and time slot as available again.
+4. When the same reservation is deleted again, the second call returns 404.
+5. Deleting one reservation must not affect other reservations.
+6. Keep the behavior of POST /api/reservations and the conflict validation unchanged.
+7. Do not introduce a database, login, permissions or an audit system.
 
 ## meeting-room-web
 
-1. 在每条预约记录中增加“取消预约”按钮。
-2. 按钮必须具备清晰的可访问名称。
-3. 点击后显示确认界面。
-4. 确认界面展示会议主题、会议室和时段。
-5. 用户关闭确认界面时不发送删除请求。
-6. 用户确认后调用 DELETE 接口。
-7. 请求期间禁用按钮，避免重复操作。
-8. 成功后显示明确提示，并刷新预约列表和空闲会议室。
-9. 失败时保留预约并显示 API 返回的可读错误。
-10. 保持现有视觉风格、响应式布局和 HTML 转义。
-11. index.html 使用 ./assets/... 相对资源路径，确保 LoopForge 动态验收地址下的 CSS 和 JavaScript 能够正确加载。
+1. Add a “Cancel reservation” button to each reservation record.
+2. The button must have a clear accessible name.
+3. Show a confirmation dialog after the click.
+4. The confirmation dialog shows the meeting topic, the meeting room and the time slot.
+5. When the user closes the confirmation dialog, no delete request is sent.
+6. After the user confirms, call the DELETE endpoint.
+7. Disable the button during the request to avoid duplicate actions.
+8. After success, show a clear message and refresh the reservation list and the available meeting rooms.
+9. On failure, keep the reservation and show the readable error returned by the API.
+10. Keep the existing visual style, responsive layout and HTML escaping.
+11. index.html uses ./assets/... relative asset paths, so that CSS and JavaScript load correctly under the LoopForge dynamic acceptance address.
 
 ## meeting-room-api
 
-1. 新增 DELETE /api/reservations/:reservationId。
-2. 成功删除返回 204。
-3. 预约不存在或已经取消返回 404。
-4. ID 格式不合法返回 400。
-5. 错误响应不泄露堆栈或内部数据结构。
-6. 补充成功删除测试。
-7. 补充不存在预约测试。
-8. 补充重复删除测试。
-9. 补充取消后时段释放测试。
-10. 补充删除一条预约不会影响其他预约的测试。
-11. 保证现有健康检查、查询、创建和冲突测试继续通过。
+1. Add DELETE /api/reservations/:reservationId.
+2. A successful delete returns 204.
+3. A missing reservation or one that is already canceled returns 404.
+4. An invalid ID format returns 400.
+5. Error responses do not leak stack traces or internal data structures.
+6. Add a test for successful deletion.
+7. Add a test for a missing reservation.
+8. Add a test for a repeated delete.
+9. Add a test for time slot release after canceling.
+10. Add a test that deleting one reservation does not affect other reservations.
+11. Make sure the existing health check, search, create and conflict tests keep passing.
 
 ## meeting-room-e2e
 
-覆盖：
+Cover:
 
-1. 查询一个未来日期的空闲会议室。
-2. 创建一条唯一预约。
-3. 确认预约出现在当日列表。
-4. 点击取消预约。
-5. 核对确认界面中的主题、会议室和时段。
-6. 确认取消。
-7. 验证预约从列表消失。
-8. 验证原会议室和时段恢复可预约。
-9. 重新预约同一会议室和时段。
-10. 验证重复删除返回 404。
-11. 验证取消一条预约不会影响其他预约。
-12. 现有冲突预约场景继续通过。
+1. Search for available meeting rooms on a future date.
+2. Create one unique reservation.
+3. Confirm the reservation appears in the list for the day.
+4. Click cancel reservation.
+5. Check the topic, meeting room and time slot in the confirmation dialog.
+6. Confirm the cancel.
+7. Verify the reservation disappears from the list.
+8. Verify the original meeting room and time slot become available again.
+9. Reserve the same meeting room and time slot again.
+10. Verify a repeated delete returns 404.
+11. Verify canceling one reservation does not affect other reservations.
+12. The existing conflicting-reservation scenario keeps passing.
 
-测试要求：
+Test requirements:
 
-1. 使用未来日期和唯一会议主题，避免数据冲突。
-2. 失败时保留 Playwright Trace 或截图。
-3. 测试结束后清理启动的子进程。
-4. 必须先执行 npm ci。
-5. 使用项目本地 @playwright/test@1.65.1。
-6. 不执行 playwright install。
-7. 使用 PLAYWRIGHT_BROWSERS_PATH=/ms-playwright。
+1. Use a future date and a unique meeting topic to avoid data conflicts.
+2. On failure, keep the Playwright trace or screenshots.
+3. Clean up the child processes that were started when the test ends.
+4. Run npm ci first.
+5. Use the project-local @playwright/test@1.65.1.
+6. Do not run playwright install.
+7. Use PLAYWRIGHT_BROWSERS_PATH=/ms-playwright.
 
-## 非目标
+## Non-goals
 
-1. 不增加登录和身份认证。
-2. 不增加预约权限或管理员角色。
-3. 不引入数据库。
-4. 不实现预约修改。
-5. 不实现批量取消。
-6. 不实现历史审计。
-7. 不自动合并 PR。
-8. 不触发生产部署。
+1. No login or authentication.
+2. No reservation permissions or administrator role.
+3. No database.
+4. No reservation editing.
+5. No bulk cancel.
+6. No history audit.
+7. Do not merge PRs automatically.
+8. Do not trigger production deployment.
 
-## 验收标准
+## Acceptance criteria
 
-1. Web、API 和 E2E 三仓相关检查全部通过。
-2. 用户可以在页面创建预约。
-3. 用户可以取消刚创建的预约。
-4. 取消前的确认信息准确。
-5. 取消后预约从列表消失。
-6. 取消后原会议室和时段重新可预约。
-7. 用户可以重新预约同一会议室和时段。
-8. 重复取消返回 404。
-9. 取消一条预约不会影响其他预约。
-10. 现有时间冲突拦截不回归。
-11. LoopForge 动态验收地址可以正常加载页面、连接 API，并完成创建、取消和重新预约。
-12. 有改动的仓库分别创建 PR。
-13. PR 互相引用同一个需求。
-14. 不自动合并，不触发部署。
+1. The relevant checks of the Web, API and E2E repositories all pass.
+2. Users can create a reservation on the page.
+3. Users can cancel the reservation they just created.
+4. The confirmation information shown before canceling is accurate.
+5. After canceling, the reservation disappears from the list.
+6. After canceling, the original meeting room and time slot can be reserved again.
+7. Users can reserve the same meeting room and time slot again.
+8. A repeated cancel returns 404.
+9. Canceling one reservation does not affect other reservations.
+10. Existing time conflict blocking does not regress.
+11. The LoopForge dynamic acceptance address loads the page, connects to the API, and completes create, cancel and rebook.
+12. Repositories with changes each get a PR.
+13. The PRs reference the same requirement.
+14. Nothing is merged automatically and no deployment is triggered.
 </code></pre>
 </details>
-<p>需求创建后，如果没有单独指定负责人，会使用项目 Owner 作为责任人。SOP 运行时使用责任人的个人凭证，所以启动前要先确认这个人已经配好 GitHub 凭证和模型凭证。</p>
-<h3>2. 确认方案并进入开发</h3>
-<p>需求启动后，父 SOP 会先运行需求与方案设计节点，由需求与方案设计师将分析结果分别写入 <code>requirement.md</code> 和 <code>design.md</code>。文件生成后，流程会停在「方案人工确认」节点，等待人工检查。</p>
-<p>这里重点确认两件事：</p>
+<p>After the requirement is created, if no assignee is set separately, the project Owner is used as the assignee. The SOP runs with the assignee’s personal credentials, so before starting, confirm that this person has already configured a GitHub credential and a model credential.</p>
+<h3>2. Approve the design and move into development</h3>
+<p>After the requirement starts, the parent SOP first runs the requirements and solution design step, where the requirements and solution designer writes the analysis into <code>requirement.md</code> and <code>design.md</code>. Once the files are generated, the flow stops at the “Design human approval” step and waits for a manual check.</p>
+<p>Two things matter most here:</p>
 <ul>
-<li>重复取消同一条预约时，系统应该如何处理。</li>
-<li>取消预约后，原来的会议室和时段能否重新预约。</li>
+<li>How the system should handle canceling the same reservation twice.</li>
+<li>Whether the original meeting room and time slot can be reserved again after a reservation is canceled.</li>
 </ul>
-<p>如果方案只说明“预约会从列表中消失”，却没有说明原时段是否会重新开放，就需要在打回说明中写清楚缺少的内容。确认需求和方案没有遗漏后，点击「确认通过，继续下游」。</p>
-<p>方案通过后，父 SOP 会启动子 SOP。打开「三仓开发与测试」节点，再点击「打开子 SOP 运行」，即可查看各个开发与测试节点的执行进度。</p>
-<figure id="figure-13"><img src="img/fig-13.png" alt="图 13：子 SOP 中前端开发和 API 开发并行执行" width="2556" height="510" loading="lazy"><figcaption>图 13：子 SOP 并行开发。</figcaption></figure>
-<h3>3. 检查三仓代码改动</h3>
-<p>子 SOP 完成开发和测试后，会停在「三仓代码人工确认」节点。</p>
-<p>此时可以进入子 SOP 运行详情的「工作区」，依次检查三个仓库的代码差异：</p>
+<p>If the design only says “the reservation disappears from the list” and does not say whether the original time slot is reopened, state what is missing in the send-back note. Once you confirm the requirement and design have no gaps, click “Approve and continue”.</p>
+<p>After the design is approved, the parent SOP starts the child SOP. Open the “Three-repo development and testing” step, then click “Open sub-SOP run” to see the progress of each development and testing step.</p>
+<figure id="figure-13"><img src="img/fig-13.png" alt="Figure 13: Frontend and API development running in parallel in the child SOP" width="2556" height="510" loading="lazy"><figcaption>Figure 13: Parallel development in the child SOP.</figcaption></figure>
+<h3>3. Review the code changes in the three repositories</h3>
+<p>After the child SOP finishes development and testing, it stops at the “Three-repo code human approval” step.</p>
+<p>Now you can open the “Workspace” in the child SOP run details and check the code diffs of the three repositories one by one:</p>
 <ul>
-<li>在 Web 仓库中检查页面交互和接口调用。</li>
-<li>在 API 仓库中检查接口契约和业务处理。</li>
-<li>在 E2E 仓库中检查测试是否覆盖约定的验收场景。</li>
+<li>In the Web repository, check the page interaction and the endpoint calls.</li>
+<li>In the API repository, check the endpoint contract and the business handling.</li>
+<li>In the E2E repository, check whether the tests cover the agreed acceptance scenarios.</li>
 </ul>
-<p>还可以结合 <code>validation-report.md</code>，核对本次构建和测试的实际结果。</p>
-<figure id="figure-14"><img src="img/fig-14.png" alt="图 14：子 SOP 三仓代码人工确认与工作区代码差异" width="3554" height="1450" loading="lazy"><figcaption>图 14：人工确认并查看三仓代码 diff。</figcaption></figure>
-<p>如果发现实现或测试存在遗漏，可以在打回说明中写清楚涉及哪个仓库、发现了什么问题，以及需要补充什么内容。</p>
-<p>修改完成后，再检查更新后的代码差异和验证结果。确认没有问题后，通过「三仓代码人工确认」节点。</p>
-<p>子 SOP 结束后，父 SOP 继续执行跨仓独立评审。评审通过门禁后，再启动临时的全栈验收环境，然后停在「页面人工验收」等人工操作。</p>
-<h3>4. 验收页面功能</h3>
-<p>父 SOP 进入「页面人工验收」后，打开「启动全栈验收环境」节点的输出，找到 <code>/devpreview/&lt;Run ID&gt;/8080/</code>。将这段路径接在当前 LoopForge 域名后打开，即可进入修改后的预约页面。</p>
-<p>进入页面后，先创建一条预约，并记录会议室和时段。然后取消该预约，确认记录已经从列表中消失，再使用同一间会议室和同一个时段重新创建预约。</p>
-<p>只有重新预约成功，才能说明取消操作不仅移除了预约记录，也正确释放了原来的会议室和时段。</p>
-<figure id="figure-15"><img src="img/fig-15.png" alt="图 15：全栈验收页面中的取消预约功能" width="2852" height="1276" loading="lazy"><figcaption>图 15：全栈验收页面。</figcaption></figure>
-<p>如果验收过程中发现问题，也不用着急。把使用的会议室、预约时段、操作步骤和页面提示写进打回说明，让流程回到对应环节继续修复。修改完成后，再按照相同的步骤重新验收。</p>
-<p>当预约可以顺利取消，原来的会议室和时段也能再次预约，就说明这条跨仓功能链路已经真正跑通。此时即可通过页面验收，进入最后的交付阶段。</p>
-<h3>5. 查看 PR，完成本次交付</h3>
-<p>页面验收通过后，父 SOP 会进入最后的「PR 与交付汇总」节点。</p>
-<p>该节点完成后，父 SOP 的八个节点和子 SOP 的六个节点就全部执行完成。回到父 SOP 的运行详情，可以查看整条流程的最终状态。</p>
-<figure id="figure-16"><img src="img/fig-16.png" alt="图 16：父 SOP 八个节点全部完成" width="2894" height="738" loading="lazy"><figcaption>图 16：父 SOP 运行完成。</figcaption></figure>
-<p>PR 创建完成后，可以通过 <code>delivery.md</code> 中记录的链接直接打开，也可以进入 GitHub 对应仓库的 <strong>Pull requests</strong> 页面查看。</p>
-<p>确认 Web、API 和 E2E 三个仓库的 PR 都已创建，并且关联到同一个需求后，本次三仓交付演示就完成了。</p>
-<figure id="figure-17"><img src="img/fig-17.png" alt="图 17：Web、API 和 E2E 三个仓库的 PR" width="3054" height="1980" loading="lazy"><figcaption>图 17：三仓 PR。</figcaption></figure>
-<h2>七、总结</h2>
-<p>通过这次实践，我们将项目配置、角色协作、自动验证和人工验收衔接成了一条完整的交付流程。更重要的是，这些配置可以继续复用，并随着实际运行不断完善。</p>
-<p>这套方式可以为团队带来三个直接价值：</p>
+<p>You can also use <code>validation-report.md</code> to check the actual results of this build and these tests.</p>
+<figure id="figure-14"><img src="img/fig-14.png" alt="Figure 14: Three-repo code human approval in the child SOP and the code diff in the workspace" width="3554" height="1450" loading="lazy"><figcaption>Figure 14: Human approval and viewing the code diffs of the three repositories.</figcaption></figure>
+<p>If you find something missing in the implementation or the tests, state in the send-back note which repository it concerns, what the problem is and what needs to be added.</p>
+<p>After the changes, check the updated code diff and verification results again. When everything is fine, approve the “Three-repo code human approval” step.</p>
+<p>When the child SOP ends, the parent SOP continues with the cross-repo independent review. After the review passes the gate, it starts the temporary full-stack acceptance environment and then stops at “Page human acceptance” to wait for manual action.</p>
+<h3>4. Accept the page features</h3>
+<p>When the parent SOP reaches “Page human acceptance”, open the output of the “Start full-stack acceptance environment” step and find <code>/devpreview/&lt;Run ID&gt;/8080/</code>. Append this path to the current LoopForge domain and open it to get to the modified reservation page.</p>
+<p>On the page, first create a reservation and note its meeting room and time slot. Then cancel the reservation, confirm the record has disappeared from the list, and create a reservation again with the same meeting room and the same time slot.</p>
+<p>Only if the rebooking succeeds does it show that canceling not only removed the reservation record but also released the original meeting room and time slot correctly.</p>
+<figure id="figure-15"><img src="img/fig-15.png" alt="Figure 15: The cancel reservation feature on the full-stack acceptance page" width="2852" height="1276" loading="lazy"><figcaption>Figure 15: The full-stack acceptance page.</figcaption></figure>
+<p>If you find a problem during acceptance, there is no need to worry. Write the meeting room, reservation time slot, steps and page messages into the send-back note, and let the flow go back to the matching step to keep fixing. After the changes, accept again with the same steps.</p>
+<p>When a reservation can be canceled smoothly and the original meeting room and time slot can be reserved again, the cross-repo feature chain has really run end to end. You can now pass the page acceptance and move on to the final delivery stage.</p>
+<h3>5. Check the PRs and finish this delivery</h3>
+<p>After the page acceptance passes, the parent SOP reaches the last “PR and delivery summary” step.</p>
+<p>When this step finishes, all eight steps of the parent SOP and all six steps of the child SOP have completed. Go back to the run details of the parent SOP to see the final status of the whole flow.</p>
+<figure id="figure-16"><img src="img/fig-16.png" alt="Figure 16: All eight steps of the parent SOP completed" width="2894" height="738" loading="lazy"><figcaption>Figure 16: The parent SOP run completed.</figcaption></figure>
+<p>Once the PRs are created, you can open them directly from the links recorded in <code>delivery.md</code>, or go to the <strong>Pull requests</strong> page of the matching GitHub repository.</p>
+<p>When you confirm that the Web, API and E2E repositories all have PRs and that they are linked to the same requirement, this three-repo delivery demo is done.</p>
+<figure id="figure-17"><img src="img/fig-17.png" alt="Figure 17: PRs of the Web, API and E2E repositories" width="3054" height="1980" loading="lazy"><figcaption>Figure 17: The three-repo PRs.</figcaption></figure>
+<h2>7. Summary</h2>
+<p>Through this practice, we connected project configuration, role collaboration, automated verification and human acceptance into one complete delivery flow. More importantly, this configuration can be reused and keeps improving as it runs.</p>
+<p>This approach brings the team three direct benefits:</p>
 <ul>
-<li><strong>常用流程可以复用。</strong> 将稳定的开发、测试和验证环节整理成子 SOP，后续流程可以直接引用，不必重复搭建。</li>
-<li><strong>交付结果可以验证。</strong> 构建、测试和 E2E 是否通过，以脚本的实际执行结果为准，让每一步都有清晰、可信的依据。</li>
-<li><strong>关键决策仍由人把关。</strong> 在方案、代码和页面验收等节点保留人工确认，发现问题后可以回到对应环节调整，再决定是否继续。</li>
+<li><strong>Common flows can be reused.</strong> Stable development, testing and verification steps are packaged as a child SOP that later flows can reference directly, with no need to rebuild them.</li>
+<li><strong>Delivery results can be verified.</strong> Whether the build, tests and E2E pass is decided by what the scripts actually ran, so every step has a clear, trustworthy basis.</li>
+<li><strong>Key decisions stay with people.</strong> Human approval stays at the design, code and page acceptance steps. When a problem is found, the flow can go back to the matching step to adjust, and then you decide whether to continue.</li>
 </ul>
-<p>实际落地时，可以先选择一类高频、边界清楚的需求，搭建一条最小可用的流程；运行稳定后，再逐步增加更多仓库、角色和检查环节。</p>
-<p>欢迎使用 LoopForge，从一条真实需求开始，把团队的协作经验沉淀成可以运行、可以验证、也可以持续复用的交付流程。</p>
+<p>In practice, start with one frequent, well-bounded kind of requirement and build a minimal working flow. Once it runs stably, gradually add more repositories, roles and checks.</p>
+<p>Welcome to LoopForge. Start from one real requirement and turn your team’s collaboration experience into a delivery flow that can run, can be verified and can be reused over and over.</p>
 </div>
   </article>
-  <aside class="bp-toc"><span class="kick" data-t="toc">本文目录</span><nav></nav><button type="button" class="bp-totop" onclick="scrollTo({top:0})"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="top">回到顶部</span></button></aside>
+  <aside class="bp-toc"><span class="kick" data-t="toc">On this page</span><nav></nav><button type="button" class="bp-totop" onclick="scrollTo({top:0})"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="top">Back to top</span></button></aside>
  </div>
  <section class="bp-end">
   <div class="bp-nav"></div>
   <div class="bp-try">
-   <div><h2 data-t="endH">想在自己的团队试试？</h2><p data-t="endSub">一条命令自托管部署，跟着使用文档跑通第一条 SOP。</p></div>
-   <div class="cta"><a class="btn-k" data-href="docs/" href="../../docs/"><span data-t="docs">阅读使用文档</span><span class="ar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-t" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener"><span data-t="star">在 GitHub 上关注</span></a></div>
+   <div><h2 data-t="endH">Want to try it with your own team?</h2><p data-t="endSub">Self-host with one command, then follow the docs to run your first SOP.</p></div>
+   <div class="cta"><a class="btn-k" data-href="docs/" href="../../docs/"><span data-t="docs">Read the docs</span><span class="ar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-t" href="https://github.com/nobru-dev/LoopForge" target="_blank" rel="noopener"><span data-t="star">Follow on GitHub</span></a></div>
   </div>
  </section>
 </main>

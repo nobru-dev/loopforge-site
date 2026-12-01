@@ -1,13 +1,13 @@
 (function () {
 'use strict';
 const qs = new URLSearchParams(location.search), body = document.body;
-let L = qs.get('lang') || localStorage.getItem('lf-lang') || 'zh';
-if (L !== 'en') L = 'zh';
+let L = qs.get('lang') || localStorage.getItem('lf-lang') || 'en';
+if (L !== 'en' && L !== 'zh') L = 'en';
 const STILL = qs.has('still'), calm = () => STILL || matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (STILL) body.classList.add('still');
 const ROOT = body.dataset.root || '../', BLOG = ROOT + 'blog/', POST = body.dataset.slug || '';
 // Article bodies remain in Chinese; navigation follows the chosen language.
-const GH = 'https://github.com/Tencent/LoopForge', FEED = BLOG + 'feed.xml';
+const GH = 'https://github.com/nobru-dev/LoopForge', FEED = BLOG + 'feed.xml';
 const Z = (a, b) => (L === 'zh' ? a : b);
 const q = () => (L === 'en' ? '?lang=en' : '');
 const T = (p, k) => (L === 'en' && p[k + '_en']) || p[k];
@@ -29,9 +29,9 @@ const U = {
     rss: 'RSS feed', rssSub: 'Subscribe in your reader to get new posts as they land.', copy: 'Copy URL', copyCode: 'Copy', copied: 'Copied', open: 'Open feed',
     read: 'Read the post', all: 'All posts', min: n => `${n} min read`, count: n => `${n} posts`,
     tags: { tutorial: 'Tutorial', practice: 'In practice', community: 'Community' },
-    toc: 'On this page', prev: 'Previous', next: 'Next', back: 'Back to blog', top: 'Back to top', zhOnly: 'Written in Chinese',
+    toc: 'On this page', prev: 'Previous', next: 'Next', back: 'Back to blog', top: 'Back to top', zhOnly: '',
     endH: 'Want to try it with your team?', endSub: 'Self-host it with one command, then follow the docs to run your first SOP.', docs: 'Read the docs', star: 'Follow on GitHub',
-    foot: 'LoopForge is open-sourced by Tencent under the MIT License', close: 'Close' },
+    foot: 'LoopForge is open source under the MIT License; this is the English edition of the nobru-dev split of Tencent’s project', close: 'Close' },
 };
 
 /* ---------- marks and icons, same artwork as the home page ---------- */
@@ -51,7 +51,7 @@ const head = (h, em, tag, cls = '') => `<${tag} class="h ${cls}">${h.split('<br>
 const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return L === 'zh' ? `${y} 年 ${m} 月 ${dd} 日` : new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }); };
 
 /* ---------- shared chrome ---------- */
-const footHTML = () => `<footer class="ft"><a class="brand" href="${ROOT}${q()}">${LF_NAV.logo(1)}<span>LoopForge</span></a><span>${U[L].foot} · ${Z('非官方社区介绍页', 'Unofficial community introduction')} · <a href="${ROOT}LICENSE">MIT</a> · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a> · <a href="${FEED}">RSS</a> · <a href="${ROOT}site/home/ASSETS.md">NASA / Artemis II</a></span></footer>`;
+const footHTML = () => `<footer class="ft"><a class="brand" href="${ROOT}${q()}">${LF_NAV.logo(1)}<span>LoopForge</span></a><span>${U[L].foot} · ${Z('非官方社区介绍页', 'Unofficial community introduction')} · <a href="${ROOT}LICENSE">MIT</a> · <a href="${GH}" target="_blank" rel="noopener">github.com/nobru-dev/LoopForge</a> · <a href="${FEED}">RSS</a> · <a href="${ROOT}site/home/ASSETS.md">NASA / Artemis II</a></span></footer>`;
 
 function chrome() {
   const nav = document.getElementById('nav'), foot = document.getElementById('foot');

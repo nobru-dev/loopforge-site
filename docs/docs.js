@@ -3,8 +3,8 @@
 
 const DATA = window.LF_DOCS;
 const qs = new URLSearchParams(location.search);
-let L = qs.get('lang') || localStorage.getItem('lf-lang') || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
-if (!DATA[L]) L = 'zh';
+let L = qs.get('lang') || localStorage.getItem('lf-lang') || 'en';
+if (!DATA[L]) L = 'en';
 
 let query = '';
 

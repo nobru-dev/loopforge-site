@@ -57,8 +57,8 @@ zh:{
   exit:'exit 1 · 2 个测试失败',verdict:'门禁未通过 · 附带失败原因打回「开发实现」',
   retry:'LOOP-12 · 开发实现 · 第 2 轮',fixed:'按失败原因修复：导出前统一转换为用户时区',pass:'exit 0 · 37 个测试全部通过',done:'门禁通过 → 进入独立评审'},
  install:{h:'把团队的交付方法，<br>沉淀为可复用的工程标准。',
-  sub:'MIT 协议开源。平台版需 Docker（含 Compose）与 Python 3；Local 版支持直接装入常用 Coding CLI（需 Node.js 20+ 与 Python 3.8+）。',copy:'复制',copied:'已复制',
-  plat:'平台版',note:'Local 版默认推荐使用 Classic；如需检查本地环境依赖，可运行',gh:'前往 GitHub',foot:'LoopForge 由腾讯开源，遵循 MIT 协议'}
+  sub:'MIT 协议开源。需要 Docker（含 Compose）与 mise；首次运行会在本机构建镜像。',copy:'复制',copied:'已复制',
+  plat:'平台版',note:'本地用 mise run up 构建并运行当前代码；生产环境用 LOOPFORGE_IMAGE 指定镜像。查看全部命令：',gh:'前往 GitHub',foot:'LoopForge 由腾讯开源，遵循 MIT 协议'}
 },
 en:{
  nav:['Why LoopForge','How it works','Video','Deploy'],
@@ -118,6 +118,6 @@ en:{
   exit:'exit 1 · 2 tests failed',verdict:'Gate failed · sent back to Implement with error logs',
   retry:'LOOP-12 · Implement · round 2',fixed:'Fixed from error log: convert to user timezone before export',pass:'exit 0 · all 37 tests passed',done:'Gate passed → independent review'},
  install:{h:'Turn your team\'s delivery know-how<br>into reusable engineering standards.',
-  sub:'MIT licensed. The platform requires Docker (with Compose) and Python 3; LoopForge Local installs directly into your coding CLI (Node.js 20+ and Python 3.8+).',copy:'Copy',copied:'Copied',
-  plat:'Platform',note:'For Local, the default Classic edition is recommended. To check your local environment, run',gh:'View on GitHub',foot:'LoopForge is open-sourced by Tencent under the MIT License'}
+  sub:'MIT licensed. Needs Docker (with Compose) and mise. The first run builds the image on your machine.',copy:'Copy',copied:'Copied',
+  plat:'Platform',note:'Locally, mise run up builds and runs this code; on a production host, name the image with LOOPFORGE_IMAGE. All commands:',gh:'View on GitHub',foot:'LoopForge is open source under the MIT License; this is the English edition of the nobru-dev split of Tencent’s project'}
 }};

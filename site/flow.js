@@ -1,6 +1,6 @@
 (function(){
 const T=window.LF_T,qs=new URLSearchParams(location.search);
-let L=qs.get('lang')||localStorage.getItem('lf-lang')||'zh';if(!T[L])L='zh';
+let L=qs.get('lang')||localStorage.getItem('lf-lang')||'en';if(!T[L])L='en';
 /* ---------- easing tokens: out (entrances), io (moves), spring lives in CSS ---------- */
 function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;const sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t;
  return x=>{if(x<=0)return 0;if(x>=1)return 1;let a=0,b=1,t=x;for(let i=0;i<24;i++){t=(a+b)/2;if(sx(t)<x)a=t;else b=t}return sy(t)}}
@@ -202,25 +202,25 @@ function rsi(t){const c=t.rsi;
   <div class="evx"><div class="evxh">${ic('file')}<b>${Z('改进建议','Improvements')}</b><small>${Z('写回后生成新版本，不改本次运行的快照','writes a new version; this run\'s snapshot is untouched')}</small></div>
   ${c.items.map((x,i)=>`<div class="rxi rv" data-at="${f2(.36+i*.05)}" data-sw="${f2(.58+i*.04)}"><span class="rxt">${x[0]}</span><p>${x[1]}</p><span class="ubt ac sm s-a" data-k="ap${i}" data-press="${f2(.55+i*.04)}">${c.apply}</span><span class="rxd s-b">${ic('ok')}${c.applied}</span></div>`).join('')}</div></div></div>${cur()}`;
  return F(1040,shell('play',main))}
-const INS={platform:['git clone https://github.com/Tencent/LoopForge.git && cd LoopForge','bash scripts/install.sh','open http://localhost:8090','Platform'],claude:['npx -y loopforge-cli@latest install claude','npx -y loopforge-cli@latest status claude','/start-devflow','Classic'],codex:['npx -y loopforge-cli@latest install codex','npx -y loopforge-cli@latest status codex','$devflow-codex','Classic'],
+const INS={platform:['git clone https://github.com/nobru-dev/LoopForge.git && cd LoopForge','mise run up','open http://localhost:8090','Platform'],claude:['npx -y loopforge-cli@latest install claude','npx -y loopforge-cli@latest status claude','/start-devflow','Classic'],codex:['npx -y loopforge-cli@latest install codex','npx -y loopforge-cli@latest status codex','$devflow-codex','Classic'],
  cursor:['npx -y loopforge-cli@latest install cursor','npx -y loopforge-cli@latest status cursor','/start-devflow','Classic'],codebuddy:['npx -y loopforge-cli@latest install codebuddy','npx -y loopforge-cli@latest status codebuddy','/start-devflow','Classic'],
  pi:['npx -y loopforge-cli@latest skills install pi','pi install npm:pi-subagents','/skill:devflow','Portable']};
 const REQ=()=>Z('"为订单列表增加状态筛选，并补充接口测试"','"Add a status filter to the order list and cover the API with tests"');
 const stLine=id=>id==='platform'?INS[id][2]:`${INS[id][2]} ${REQ()}`;
-const edNote=id=>INS[id][3]==='Platform'?Z('平台版','Platform edition'):INS[id][3]==='Portable'?Z('Portable 版（Pi 只有这一版）· 第二行装的是 pi-subagents 扩展，多 Agent 流程要用到','Portable edition (the only one for Pi) · line 2 adds the pi-subagents extension used for multi-agent runs'):Z('Classic 版（默认）','Classic edition (default)');
-const TABS=()=>[['platform',T[L].install.plat],...AGENTS];
+const edNote=id=>INS[id][3]==='Platform'?Z('平台版','Builds this checkout and starts it'):INS[id][3]==='Portable'?Z('Portable 版（Pi 只有这一版）· 第二行装的是 pi-subagents 扩展，多 Agent 流程要用到','Portable edition (the only one for Pi) · line 2 adds the pi-subagents extension used for multi-agent runs'):Z('Classic 版（默认）','Classic edition (default)');
+const TABS=()=>[['platform',T[L].install.plat]];
 const STAR='<svg viewBox="0 0 800 800" fill="currentColor" aria-hidden="true"><path d="M305.105 180.279C347.327 104.538 368.437 66.6667 400 66.6667C431.563 66.6667 452.673 104.537 494.893 180.279L505.817 199.874C517.817 221.398 523.813 232.16 533.17 239.26C542.523 246.361 554.17 248.997 577.47 254.268L598.683 259.068C680.67 277.619 721.667 286.894 731.42 318.258C741.173 349.62 713.227 382.303 657.33 447.663L642.87 464.573C626.987 483.147 619.043 492.433 615.47 503.923C611.9 515.413 613.1 527.803 615.5 552.587L617.687 575.147C626.137 662.353 630.363 705.957 604.83 725.34C579.293 744.723 540.91 727.05 464.143 691.707L444.283 682.56C422.47 672.517 411.563 667.493 400 667.493C388.437 667.493 377.53 672.517 355.717 682.56L335.857 691.707C259.089 727.05 220.706 744.723 195.172 725.34C169.637 705.957 173.863 662.353 182.313 575.147L184.499 552.587C186.901 527.803 188.102 515.413 184.529 503.923C180.956 492.433 173.014 483.147 157.131 464.573L142.67 447.663C86.7749 382.303 58.8272 349.62 68.5806 318.258C78.3339 286.894 119.329 277.619 201.318 259.068L222.53 254.268C245.828 248.997 257.478 246.361 266.831 239.26C276.185 232.16 282.184 221.398 294.182 199.874L305.105 180.279Z"/></svg>',SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5L12 0z"/></svg>';
 /* GitHub star count, cached for an hour; the demo page reads the same cache */
 function stars(){const show=n=>document.querySelectorAll('.ghs .gct').forEach(e=>{e.textContent=n>=1e4?(n/1e3).toFixed(1)+'k':n.toLocaleString('en-US');e.hidden=false});
  try{const c=JSON.parse(localStorage.getItem('lf-stars')||'null');if(c){show(c.n);if(Date.now()-c.t<36e5)return}}catch(e){}
- fetch('https://api.github.com/repos/Tencent/LoopForge').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.stargazers_count==='number'){localStorage.setItem('lf-stars',JSON.stringify({n:j.stargazers_count,t:Date.now()}));show(j.stargazers_count)}}).catch(()=>{})}
+ fetch('https://api.github.com/repos/nobru-dev/LoopForge').then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.stargazers_count==='number'){localStorage.setItem('lf-stars',JSON.stringify({n:j.stargazers_count,t:Date.now()}));show(j.stargazers_count)}}).catch(()=>{})}
 const tmark=id=>id==='platform'?`<span class="mk lgm">${LOGO()}</span>`:mark(id);
 function install(t){const n=t.install;
  return `<div class="sec-h"><span class="kick">${ic('term')}${Z('快速部署','Deploy')}</span>${head({h:t.dep.h,em:t.dep.em,sub:n.sub})}</div>
  <div class="dep2"><div class="tabs rv" data-at=".14"><span class="ind" data-k="ind"></span>${TABS().map((a,i)=>`<button data-id="${a[0]}" aria-pressed="${!i}" class="${i?'':'act'}">${tmark(a[0])}${a[1]}</button>`).join('')}</div>
  <div class="ibox rv" data-at=".22"><div class="ibh"><i></i><i></i><i></i><span>bash</span><span class="sp"></span><button data-copy>${ic('copy')}${n.copy}</button></div><textarea class="install-copy-field" rows="3" readonly hidden aria-label="${Z('手动复制两行部署命令','Copy both deployment commands manually')}"></textarea><div class="row"><span>$</span><code data-k="ic">${INS.platform[0]}</code></div>
  <div class="row"><span>$</span><code data-k="is">${INS.platform[1]}</code></div><div class="st"><span class="ps">›</span> <code data-k="ist">${stLine('platform')}</code></div><div class="ed" data-k="ied">${edNote('platform')}</div></div>
- <p class="inote rv" data-at=".3">${n.note} <code>npx -y loopforge-cli@latest doctor</code> · <a href="${DOCS()}#install">${Z('安装指引','Install guide')}</a></p></div>`}
+ <p class="inote rv" data-at=".3">${n.note} <code>mise tasks</code> · <a href="${DOCS()}#install">${Z('安装指引','Install guide')}</a></p></div>`}
 const STEPS=[['cloud',cloud,'cloud'],['chat',chat,'users'],['sop',sop,'flow'],['gate',gate,'shield'],['auto',auto,'clock'],['rsi',rsi,'loop']];
 const LEN={film:.4,cover:2.4,hero:2.4,why:1,head:.6,cloud:2,chat:2.6,sop:2.6,gate:2.6,auto:2.6,rsi:2.6,install:2,fin:.7};
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.86l12.6-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg>';
@@ -287,7 +287,7 @@ function sceneTools(t){
 let U=[];
 function build(){const t=T[L];document.documentElement.lang=L==='zh'?'zh-CN':'en';
  const MD=document.querySelector('meta[name=description]');window.LF_ZH_META=window.LF_ZH_META||[document.title,MD?MD.content:''];document.title=Z(LF_ZH_META[0],'LoopForge · Open-source, self-evolving cloud AI delivery platform');if(MD)MD.content=Z(LF_ZH_META[1],'LoopForge is an open-source, self-hosted, self-evolving cloud AI delivery platform: 24/7 cloud workspaces, a shared conversation with one Main Bot, SOPs with hard gates, scheduled and issue automation, and a review after every run that improves the process.');
- const GH='https://github.com/Tencent/LoopForge',ids=['why','story','video','deploy'];
+ const GH='https://github.com/nobru-dev/LoopForge',ids=['why','story','video','deploy'];
  const c=t.hero,w=t.why,arrow=`<span class="ar">${ic('arrow')}</span>`;
  document.getElementById('app').innerHTML=`<header class="nav nav-product"><i class="nprog"></i><div class="nbar"><a class="brand" href="#top">${LOGO(1)}<span>LoopForge</span></a><span class="sp"></span>
  ${LF_NAV.links({L,page:'home'})}
@@ -310,7 +310,7 @@ function build(){const t=T[L];document.documentElement.lang=L==='zh'?'zh-CN':'en
  <section class="fin u" id="closing" data-u="fin"><div class="fin-inner"><span class="fl rv" data-at=".02">${LOGO()}</span>${head(t.fin)}
   <div class="cta rv" data-at=".2">${demoButton(t.try)}<a class="btn-t" href="${DOCS()}">${Z('阅读使用文档','Read docs')}${arrow}</a><a class="btn-t" href="${GH}" target="_blank" rel="noopener">${mark('gh')}${t.install.gh}${arrow}</a></div></div></section>
  </main>
- <footer class="ft"><a class="brand" href="#top">${LOGO(1)}<span>LoopForge</span></a><span>${t.install.foot} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a> · ${Z('产品 Logo 归各自所有者','product logos belong to their owners')}</span></footer><p class="site-disclosure">${Z('非官方社区介绍页，由社区维护；LoopForge 产品由腾讯开源。界面对话、测试结果与看板数字为演示数据。','Unofficial community introduction. LoopForge is open-sourced by Tencent. UI conversations, test results and dashboard figures are illustrative.')} <a href="https://github.com/Yanami-2K/loopforge-site" target="_blank" rel="noopener">${Z('本站源码','Site source')}</a> · <a href="LICENSE">MIT</a> · ${Z('月面影像','Lunar imagery')}: <a href="site/home/ASSETS.md">NASA / Artemis II · LRO / GSFC / ASU</a></p>`;
+ <footer class="ft"><a class="brand" href="#top">${LOGO(1)}<span>LoopForge</span></a><span>${t.install.foot} · <a href="${GH}" target="_blank" rel="noopener">github.com/nobru-dev/LoopForge</a> · ${Z('产品 Logo 归各自所有者','product logos belong to their owners')}</span></footer><p class="site-disclosure">${Z('非官方社区介绍页，由社区维护；LoopForge 产品由腾讯开源。界面对话、测试结果与看板数字为演示数据。','Unofficial community introduction. LoopForge is open-sourced by Tencent. UI conversations, test results and dashboard figures are illustrative.')} <a href="https://github.com/Yanami-2K/loopforge-site" target="_blank" rel="noopener">${Z('本站源码','Site source')}</a> · <a href="LICENSE">MIT</a> · ${Z('月面影像','Lunar imagery')}: <a href="site/home/ASSETS.md">NASA / Artemis II · LRO / GSFC / ASU</a></p>`;
  const app=document.getElementById('app');
  const viewer=document.createElement('dialog');
  viewer.className='scene-viewer';
@@ -443,9 +443,9 @@ const UPD={
  rsi:(m,p)=>{pointer(m,[[.06,[640,300]],[.12,'go',1],[.4,[760,330]],[.55,'ap0',1],[.59,'ap1',1],[.63,'ap2',1],[.7,[600,420]]],p);
   const v=p<.16?0:p<.74?Math.round(55*EO(R(p,.16,.32))):Math.round(lerp(55,96,EO(R(p,.74,.92))));m.sc.textContent=v;m.rgv.style.strokeDashoffset=100-v;m.el.classList.toggle('r2',p>=.74);m.el.querySelector('.evs2').classList.toggle('swon',p>=.74);
   for(let i=0;i<6;i++){const d=[[60,92],[45,88],[62,95],[58,90],[40,100],[70,100]][i];m['d'+i].style.width=(p<.2?0:p<.74?d[0]*EO(R(p,.2,.36)):lerp(d[0],d[1],EO(R(p,.74,.92))))+'%'}},
- install:(m,p)=>{if(m.manual)return;const st=p<.3?0:p<.6?1:p<.82?2:3;if(st===m.st2)return;const live=m.playing&&m.st2!==undefined&&st===m.st2+1;m.st2=st;
+ install:(m,p)=>{if(m.manual)return;const st=p<.3?0:1;if(st===m.st2)return;const live=m.playing&&m.st2!==undefined&&st===m.st2+1;m.st2=st;
   if(st===0){['ic','is','ist'].forEach(k=>{clearInterval(m[k]._iv);clearTimeout(m[k]._to);m[k].textContent=''});m.el.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('act',x.dataset.id==='platform'));placeInd(m);m.ied.classList.remove('on');return}
-  pick(m,st===1?'platform':st===2?'claude':'pi',live)}};
+  pick(m,'platform',live)}};
 function run(m,p){
  m.at.forEach(e=>e.classList.toggle('on',p>=+e.dataset.at));m.off.forEach(e=>{if(p>=+e.dataset.off)e.classList.remove('on')});
  m.tick.forEach(e=>e.classList.toggle(e.dataset.cls||'ok',p>=+e.dataset.tick));

@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
-SITE = 'https://loopforge.cn'
+SITE = 'https://nobru-dev.github.io/loopforge-site'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 posts = sorted(json.load(open(os.path.join(HERE, 'posts.json'), encoding='utf-8')), key=lambda p: p['date'], reverse=True)
