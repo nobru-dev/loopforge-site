@@ -19,25 +19,25 @@ for p in posts:
     cover = f"{SITE}/blog/{p['cover']}"
     size = os.path.getsize(os.path.join(HERE, p['cover']))
     items.append(f"""  <item>
-   <title>{escape(p['title'])}</title>
+   <title>{escape(p.get('title_en') or p['title'])}</title>
    <link>{url}</link>
    <guid isPermaLink="true">{url}</guid>
    <pubDate>{rfc(p['date'])}</pubDate>
-   <dc:creator>{escape(p['author'])}</dc:creator>
-   <description>{escape(p['summary'])}</description>
+   <dc:creator>{escape(p.get('author_en') or 'LoopForge team')}</dc:creator>
+   <description>{escape(p.get('summary_en') or p['summary'])}</description>
    <enclosure url="{cover}" length="{size}" type="{mime[os.path.splitext(cover)[1]]}"/>
   </item>""")
 
 feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
  <channel>
-  <title>LoopForge 博客</title>
+  <title>LoopForge Blog</title>
   <link>{SITE}/blog/</link>
   <atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>LoopForge 上手教程、团队落地实践与社区案例。</description>
-  <language>zh-CN</language>
+  <description>LoopForge tutorials, team adoption practice and community cases.</description>
+  <language>en</language>
   <lastBuildDate>{rfc(posts[0]['date'])}</lastBuildDate>
-  <image><url>{SITE}/favicon.svg</url><title>LoopForge 博客</title><link>{SITE}/blog/</link></image>
+  <image><url>{SITE}/favicon.svg</url><title>LoopForge Blog</title><link>{SITE}/blog/</link></image>
 {chr(10).join(items)}
  </channel>
 </rss>

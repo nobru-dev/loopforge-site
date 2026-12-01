@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
  <channel>
-  <title>LoopForge 博客</title>
+  <title>LoopForge Blog</title>
   <link>https://nobru-dev.github.io/loopforge-site/blog/</link>
   <atom:link href="https://nobru-dev.github.io/loopforge-site/blog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>LoopForge 上手教程、团队落地实践与社区案例。</description>
-  <language>zh-CN</language>
+  <description>LoopForge tutorials, team adoption practice and community cases.</description>
+  <language>en</language>
   <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0000</lastBuildDate>
-  <image><url>https://nobru-dev.github.io/loopforge-site/favicon.svg</url><title>LoopForge 博客</title><link>https://nobru-dev.github.io/loopforge-site/blog/</link></image>
+  <image><url>https://nobru-dev.github.io/loopforge-site/favicon.svg</url><title>LoopForge Blog</title><link>https://nobru-dev.github.io/loopforge-site/blog/</link></image>
   <item>
-   <title>LoopForge 多仓实战：搭建一条可复用的端到端交付流程</title>
+   <title>LoopForge multi-repository practice: build a reusable end-to-end delivery workflow</title>
    <link>https://nobru-dev.github.io/loopforge-site/blog/multi-repo-end-to-end-delivery/</link>
    <guid isPermaLink="true">https://nobru-dev.github.io/loopforge-site/blog/multi-repo-end-to-end-delivery/</guid>
    <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
-   <dc:creator>LoopForge 团队</dc:creator>
-   <description>以 Web、API 和 E2E 三个仓库为例，通过统一运行环境、六类角色、父子 SOP、确定性验证与人工验收，把一次真实需求推进到三个可评审 PR。</description>
+   <dc:creator>LoopForge team</dc:creator>
+   <description>Coordinate Web, API and E2E repositories through a shared environment, specialized roles, reusable parent and child SOPs, deterministic validation, human approval and three reviewable PRs.</description>
    <enclosure url="https://nobru-dev.github.io/loopforge-site/blog/multi-repo-end-to-end-delivery/img/cover-2.35.png" length="1014782" type="image/png"/>
   </item>
   <item>
-   <title>从个人 Agent 到团队 Loop：LoopForge 如何让团队工作流在云端持续运行</title>
+   <title>From personal agents to a team loop: how LoopForge keeps team workflows running in the cloud</title>
    <link>https://nobru-dev.github.io/loopforge-site/blog/from-personal-agent-to-team-loop/</link>
    <guid isPermaLink="true">https://nobru-dev.github.io/loopforge-site/blog/from-personal-agent-to-team-loop/</guid>
    <pubDate>Fri, 20 Nov 2026 08:00:00 +0000</pubDate>
-   <dc:creator>LoopForge 团队</dc:creator>
-   <description>把个人经验沉淀为团队角色和可复用 SOP，让共享上下文、过程留痕、持续改进与云端运行形成完整交付闭环。</description>
+   <dc:creator>LoopForge team</dc:creator>
+   <description>Turn individual expertise into team roles and reusable SOPs, with shared context, observable runs, continuous improvement and cloud execution.</description>
    <enclosure url="https://nobru-dev.github.io/loopforge-site/blog/from-personal-agent-to-team-loop/img/cover-2.35.png" length="85755" type="image/png"/>
   </item>
   <item>
-   <title>从 0 到 1：部署平台，跑通第一条团队 SOP</title>
+   <title>From zero to one: deploy LoopForge and run your first team SOP</title>
    <link>https://nobru-dev.github.io/loopforge-site/blog/zero-to-one-first-sop/</link>
    <guid isPermaLink="true">https://nobru-dev.github.io/loopforge-site/blog/zero-to-one-first-sop/</guid>
    <pubDate>Thu, 19 Nov 2026 08:00:00 +0000</pubDate>
-   <dc:creator>LoopForge 团队</dc:creator>
-   <description>从安装、账号和凭证，到创建项目、配置四个角色、编排失败打回路径，再用一条真实需求完成首次运行与人工验收。</description>
+   <dc:creator>LoopForge team</dc:creator>
+   <description>Install, accounts and credentials, then a project, four roles and a send-back path on failure, finished with a first real run and human sign-off.</description>
    <enclosure url="https://nobru-dev.github.io/loopforge-site/blog/zero-to-one-first-sop/img/cover-2.35.png" length="189311" type="image/png"/>
   </item>
   <item>
-   <title>用 LoopForge 迭代 LoopForge：手把手搭一套 24 小时运转的 AI 研发工作台</title>
+   <title>Building LoopForge with LoopForge: a 24-hour AI engineering workbench, step by step</title>
    <link>https://nobru-dev.github.io/loopforge-site/blog/loopforge-builds-loopforge/</link>
    <guid isPermaLink="true">https://nobru-dev.github.io/loopforge-site/blog/loopforge-builds-loopforge/</guid>
    <pubDate>Sun, 15 Nov 2026 08:00:00 +0000</pubDate>
-   <dc:creator>LoopForge 团队</dc:creator>
-   <description>AI 写代码很快，但盯流程、审 PR、解冲突依然耗人。本文以 LoopForge 维护自身仓库的线上环境为样板，分 10 步配齐沙箱、交付 SOP 与 5 个后台定时任务，附全套可照抄的 Prompt。</description>
+   <dc:creator>LoopForge team</dc:creator>
+   <description>AI writes code fast, but watching pipelines, reviewing PRs and resolving conflicts still wears people out. Using LoopForge's own repo as the example, ten steps set up sandboxes, a delivery SOP and five scheduled jobs, with every prompt included.</description>
    <enclosure url="https://nobru-dev.github.io/loopforge-site/blog/loopforge-builds-loopforge/img/cover-2.35.png" length="129717" type="image/png"/>
   </item>
   <item>
-   <title>当 Coding Agent 走进研发团队：我们打造并开源了自进化研发平台 LoopForge</title>
+   <title>When coding agents join the engineering team: how we built and open-sourced the self-evolving LoopForge platform</title>
    <link>https://nobru-dev.github.io/loopforge-site/blog/coding-agent-enters-rd-team/</link>
    <guid isPermaLink="true">https://nobru-dev.github.io/loopforge-site/blog/coding-agent-enters-rd-team/</guid>
    <pubDate>Tue, 03 Nov 2026 08:00:00 +0000</pubDate>
-   <dc:creator>LoopForge 团队</dc:creator>
-   <description>从本地 Coding Agent 出发，复盘 LoopForge 如何依次解决云端运行、团队共享、工程级 SOP、无人值守自动化与递归自改进。</description>
+   <dc:creator>LoopForge team</dc:creator>
+   <description>A five-stage journey from local coding agents to shared cloud workspaces, engineering SOPs, unattended automation and recursive self-improvement.</description>
    <enclosure url="https://nobru-dev.github.io/loopforge-site/blog/coding-agent-enters-rd-team/img/cover-2.35.png" length="96518" type="image/png"/>
   </item>
  </channel>
