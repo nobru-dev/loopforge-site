@@ -9,7 +9,8 @@
     "author": "LoopForge 团队",
     "tag": "tutorial",
     "minutes": 30,
-    "cover": "multi-repo-end-to-end-delivery/img/cover-2.35.png"
+    "cover": "multi-repo-end-to-end-delivery/img/cover-2.35.png",
+    "author_en": "LoopForge team"
   },
   {
     "slug": "from-personal-agent-to-team-loop",
@@ -21,7 +22,8 @@
     "author": "LoopForge 团队",
     "tag": "practice",
     "minutes": 9,
-    "cover": "from-personal-agent-to-team-loop/img/cover-2.35.png"
+    "cover": "from-personal-agent-to-team-loop/img/cover-2.35.png",
+    "author_en": "LoopForge team"
   },
   {
     "slug": "zero-to-one-first-sop",
@@ -33,7 +35,8 @@
     "author": "LoopForge 团队",
     "tag": "tutorial",
     "minutes": 13,
-    "cover": "zero-to-one-first-sop/img/cover-2.35.png"
+    "cover": "zero-to-one-first-sop/img/cover-2.35.png",
+    "author_en": "LoopForge team"
   },
   {
     "slug": "loopforge-builds-loopforge",
@@ -45,7 +48,8 @@
     "author": "LoopForge 团队",
     "tag": "practice",
     "minutes": 18,
-    "cover": "loopforge-builds-loopforge/img/cover-2.35.png"
+    "cover": "loopforge-builds-loopforge/img/cover-2.35.png",
+    "author_en": "LoopForge team"
   },
   {
     "slug": "coding-agent-enters-rd-team",
@@ -57,6 +61,7 @@
     "author": "LoopForge 团队",
     "tag": "practice",
     "minutes": 20,
-    "cover": "coding-agent-enters-rd-team/img/cover-2.35.png"
+    "cover": "coding-agent-enters-rd-team/img/cover-2.35.png",
+    "author_en": "LoopForge team"
   }
 ]
