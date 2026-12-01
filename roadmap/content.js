@@ -1,5 +1,5 @@
 window.LF_RM = (function () {
-const GH = 'https://github.com/Tencent/LoopForge';
+const GH = 'https://github.com/nobru-dev/LoopForge';
 const pr = n => ({ label: 'PR #' + n, url: GH + '/pull/' + n });
 const is = n => ({ label: '#' + n, url: GH + '/issues/' + n });
 const dis = n => ({ label: 'Discussion #' + n, url: GH + '/discussions/' + n });
@@ -42,7 +42,7 @@ const ui = {
     },
     detail: 'What it covers', area: 'Area', state: 'Status', owner: 'Owner', links: 'Links', close: 'Close',
     cta: { h: 'Missing something<br>you need?', em: 'you need', sub: 'Open a feature request on GitHub or join an issue that is already on the board. The roadmap is updated as discussions and pull requests move.', ask: 'Request a feature', issues: 'Browse issues' },
-    foot: 'LoopForge is open-sourced by Tencent under the MIT License',
+    foot: 'LoopForge is open source under the MIT License; this is the English edition of the nobru-dev split of Tencent’s project',
   },
 };
 

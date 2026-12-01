@@ -16,24 +16,24 @@ const P = {
 const ic = (k, c = 'ic') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]}"/></svg>`;
 const T = {
   zh: { home: '首页', product: '产品', docs: '使用文档', roadmap: '路线图', blog: '博客', demo: '观看演示', menu: '菜单',
-    items: [['why', '核心价值', '个人快了，团队交付为什么还慢'], ['story', '工作方式', '从个人编码工具到团队级云端研发'], ['video', '演示视频', '80 秒看完整条交付流程'], ['deploy', '快速部署', '一条命令在自己的机器上跑起来'], ['local', 'LoopForge Local', '安装到你的 IDE 或编程助手']] },
+    items: [['why', '核心价值', '个人快了，团队交付为什么还慢'], ['story', '工作方式', '从个人编码工具到团队级云端研发'], ['video', '演示视频', '80 秒看完整条交付流程'], ['deploy', '快速部署', '一条命令在自己的机器上跑起来']] },
   en: { home: 'Home', product: 'Product', docs: 'Docs', roadmap: 'Roadmap', blog: 'Blog', demo: 'Watch demo', menu: 'Menu',
-    items: [['why', 'Why LoopForge', 'Why team delivery is still slow'], ['story', 'How it works', 'From solo tools to team-scale delivery'], ['video', 'Video', 'The full pipeline in 80 seconds'], ['deploy', 'Deploy', 'Self-host it with one command'], ['local', 'LoopForge Local', 'Install in your coding assistant']] },
+    items: [['why', 'Why LoopForge', 'Why team delivery is still slow'], ['story', 'How it works', 'From solo tools to team-scale delivery'], ['video', 'Video', 'The full pipeline in 80 seconds'], ['deploy', 'Deploy', 'Self-host it with one command']] },
 };
 
 /* root: relative path to the site root ('' on the home page); page: 'home' | 'roadmap' | 'blog' */
 function links({ L, root = '', page = '' }) {
-  const t = T[L] || T.zh, q = L === 'en' ? '?lang=en' : '';
+  const t = T[L] || T.en, q = L === 'en' ? '?lang=en' : '';
   const sec = id => (page === 'home' ? '#' + id : root + q + '#' + id);
   const top = (key, path) => `<a href="${root}${path}${q}"${page === key ? ' class="on" aria-current="page"' : ''}>${t[key]}</a>`;
   return `<div class="links">
    <a href="${page === 'home' ? '#top' : root + q}" data-home${page === 'home' ? ' class="on" aria-current="page"' : ''}>${t.home}</a>
    <div class="nd"><button type="button" class="nd-t" aria-expanded="false" aria-haspopup="true">${t.product}${ic('chev')}</button>
     <div class="nd-p"><div class="nd-in">${t.items.map(([id, n, d]) =>
-      `<a href="${id === 'local' ? root + 'local.html#install' : sec(id)}" data-nav="${id}"><span class="nd-i">${ic(id)}</span><span class="nd-x"><b>${n}</b><small>${d}</small></span></a>`).join('')}</div></div></div>
+      `<a href="${sec(id)}" data-nav="${id}"><span class="nd-i">${ic(id)}</span><span class="nd-x"><b>${n}</b><small>${d}</small></span></a>`).join('')}</div></div></div>
    ${top('docs', 'docs/')}${top('roadmap', 'roadmap/')}${top('blog', 'blog/')}<a class="nm-only" href="${page === 'demo' ? '#deploy' : root + 'demo/' + q}">${page === 'demo' ? (L === 'zh' ? '快速部署' : 'Self-host') : t.demo}</a></div>`;
 }
-const menu = L => `<button type="button" class="nmb" aria-label="${(T[L] || T.zh).menu}" aria-expanded="false">${ic('menu', 'ic m')}${ic('x', 'ic x')}</button>`;
+const menu = L => `<button type="button" class="nmb" aria-label="${(T[L] || T.en).menu}" aria-expanded="false">${ic('menu', 'ic m')}${ic('x', 'ic x')}</button>`;
 
 function bind(nav = document.querySelector('.nav')) {
   if (!nav) return;
@@ -99,12 +99,12 @@ function header({L, root, page, searchLabel}) {
   return `<header class="nav"><i class="nprog"></i><div class="nbar"><a class="brand" href="${root}${q}">${LOGO(1)}<span>LoopForge</span></a><span class="sp"></span>
    ${links({L, root, page})}
    ${language(L)}
-   <a class="ghs" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener" aria-label="GitHub"><span class="gsw"><span class="g1">${GHM}</span><span class="g2">${STAR}</span><i class="sk s1">${SPK}</i><i class="sk s2">${SPK}</i></span><span class="gtx">GitHub</span><span class="gct" hidden></span></a><a class="btn-k sm" href="${page === 'demo' ? '#deploy' : root + 'demo/' + q}">${page === 'demo' ? (zh ? '快速部署' : 'Self-host') : T[L].demo}<span class="ar">${ic('arrow')}</span></a>${searchLabel ? `<button type="button" class="nav-search" aria-label="${searchLabel}">${ic('search')}<span>${zh ? '搜索' : 'Search'}</span></button>` : ''}${menu(L)}</div></header>`;
+   <a class="ghs" href="https://github.com/nobru-dev/LoopForge" target="_blank" rel="noopener" aria-label="GitHub"><span class="gsw"><span class="g1">${GHM}</span><span class="g2">${STAR}</span><i class="sk s1">${SPK}</i><i class="sk s2">${SPK}</i></span><span class="gtx">GitHub</span><span class="gct" hidden></span></a><a class="btn-k sm" href="${page === 'demo' ? '#deploy' : root + 'demo/' + q}">${page === 'demo' ? (zh ? '快速部署' : 'Self-host') : T[L].demo}<span class="ar">${ic('arrow')}</span></a>${searchLabel ? `<button type="button" class="nav-search" aria-label="${searchLabel}">${ic('search')}<span>${zh ? '搜索' : 'Search'}</span></button>` : ''}${menu(L)}</div></header>`;
 }
 function stars() {
   const show = n => document.querySelectorAll('.ghs .gct').forEach(e => { e.textContent = n >= 1e4 ? (n / 1e3).toFixed(1) + 'k' : n.toLocaleString('en-US'); e.hidden = false; });
   try { const c = JSON.parse(localStorage.getItem('lf-stars') || 'null'); if (c) { show(c.n); if (Date.now() - c.t < 36e5) return; } } catch (e) { /* ignore */ }
-  fetch('https://api.github.com/repos/Tencent/LoopForge').then(r => (r.ok ? r.json() : null)).then(j => {
+  fetch('https://api.github.com/repos/nobru-dev/LoopForge').then(r => (r.ok ? r.json() : null)).then(j => {
     if (j && typeof j.stargazers_count === 'number') { localStorage.setItem('lf-stars', JSON.stringify({ n: j.stargazers_count, t: Date.now() })); show(j.stargazers_count); }
   }).catch(() => {});
 }

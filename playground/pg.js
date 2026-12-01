@@ -2,7 +2,7 @@
 'use strict';
 const {SOPS,NN,RULES}=window.PG_DATA;
 const qs=new URLSearchParams(location.search);
-let L=qs.get('lang')||localStorage.getItem('lf-lang')||((navigator.language||'').startsWith('zh')?'zh':'en');if(L!=='zh'&&L!=='en')L='zh';
+let L=qs.get('lang')||localStorage.getItem('lf-lang')||'en';if(L!=='zh'&&L!=='en')L='en';
 const Z=(a,b)=>L==='zh'?a:b;
 const B=(zh,en)=>({zh,en});
 const tx=v=>v==null?'':typeof v==='string'?v:(v[L]!=null?v[L]:v.zh);
@@ -142,7 +142,7 @@ function viewRun(r){const done=Object.values(r.st).filter(x=>x==='done').length;
  ${gateHTML(r)}<div class="card">${flowHTML(r.sop,r,true)}${S.sel?nodeBar(r):''}</div>
  <div class="split"><div class="pane"><div class="ph"><button type="button" data-tab="log" class="${S.tab==='log'?'on':''}">${Z('实时轨迹','Live trace')}</button><button type="button" data-tab="art" class="${S.tab==='art'?'on':''}">${Z('产物','Artifacts')} <em>${Object.keys(r.arts).length}</em></button>${S.sel?`<span class="flt">${Z('只看','Only')} ${esc(nn(S.sel))} <button type="button" data-act="unsel">×</button></span>`:''}</div>
  <div class="pb" id="pb">${S.tab==='log'?`<div class="logs" id="logs">${r.logs.filter(l=>!S.sel||l.node===S.sel).map(l=>logHTML(l)).join('')}</div>`:artsHTML(r)}</div></div></div>
- ${r.status==='done'?`<div class="fin">${Z('跑完了。真实平台上，每个 Agent 节点由你选的 CLI 在 Docker 沙箱或你自己的机器上执行，产物、轨迹和审批记录都会留在实例里。','Done. On the real platform each agent node runs through the CLI you pick, in a Docker sandbox or on your own machine, and artifacts, traces and approvals stay in your instance.')} <a href="https://github.com/Tencent/LoopForge#quick-start" target="_blank" rel="noopener">${Z('自己部署一套','Self-host it')} →</a></div>`:''}`}
+ ${r.status==='done'?`<div class="fin">${Z('跑完了。真实平台上，每个 Agent 节点由你选的 CLI 在 Docker 沙箱或你自己的机器上执行，产物、轨迹和审批记录都会留在实例里。','Done. On the real platform each agent node runs through the CLI you pick, in a Docker sandbox or on your own machine, and artifacts, traces and approvals stay in your instance.')} <a href="https://github.com/nobru-dev/LoopForge#quick-start" target="_blank" rel="noopener">${Z('自己部署一套','Self-host it')} →</a></div>`:''}`}
 function nodeBar(r){const n=r.sop.nodes.find(x=>x.id===S.sel);if(!n)return '';const st=r.st[n.id];const can=r.status!=='running'&&(st==='done'||st==='cancelled');
  return `<div class="nb"><b>${esc(nn(n.id))}</b><span>${esc(stl(st))} · ${Z('尝试','attempts')} ${r.att[n.id]}/${n.maxAttempts}</span>${n.out&&r.arts[n.out]?`<button type="button" class="chipb" data-art="${esc(n.out)}">${esc(n.out)}</button>`:''}<span class="sp"></span>${can?`<button type="button" class="btn2" data-rerun="${n.id}">${Z('从这个节点重跑','Re-run from here')}</button>`:''}</div>`}
 function logHTML(l,nw){return `<div class="lg k-${l.k}${nw?' nw':''}"><span class="lt">${fmt(l.t)}</span>${l.node?`<span class="ln">${esc(nn(l.node))}</span>`:'<span class="ln">run</span>'}<span class="lm">${esc(tx(l.m))}</span></div>`}
@@ -157,7 +157,7 @@ function render(keep){const m=$('#main');const g=$('#gctx');const gv=g?g.value:'
 function chrome(){document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=Z('在线试用 · LoopForge','Playground · LoopForge');
  $('#top').innerHTML=`<a class="brand" href="../${L==='en'?'?lang=en':''}">${LOGO}<span>Loop<b>Forge</b></span></a><span class="tag">${Z('在线试用','Playground')}</span><span class="sp"></span>
  <div class="lang"><button type="button" data-l="zh" class="${L==='zh'?'on':''}">${Z('中','ZH')}</button>/<button type="button" data-l="en" class="${L==='en'?'on':''}">EN</button></div>
- <a class="pill" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener">GitHub</a><a class="pill f" href="https://github.com/Tencent/LoopForge#quick-start" target="_blank" rel="noopener">${Z('自己部署','Self-host')} →</a>`;
+ <a class="pill" href="https://github.com/nobru-dev/LoopForge" target="_blank" rel="noopener">GitHub</a><a class="pill f" href="https://github.com/nobru-dev/LoopForge#quick-start" target="_blank" rel="noopener">${Z('自己部署','Self-host')} →</a>`;
  $('#note').innerHTML=`<b>${Z('浏览器里的模拟演示','Simulated in your browser')}</b> ${Z('流程结构、角色和指令取自 LoopForge 内置 SOP；运行轨迹和产物是示例数据，不会调用模型、不会执行代码，也不会上传你输入的内容。','SOP structure, roles and instructions come from the built-in LoopForge catalog; traces and artifacts are demo data. Nothing calls a model, runs code, or leaves your browser.')}`}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;

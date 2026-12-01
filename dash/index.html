@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1108,7 +1108,7 @@ footer.note code{font-family:"IBM Plex Mono",monospace; background:var(--surface
 <script>
 /* English rendering for the LoopForge site (iframe src gets ?lang=en). The Chinese page is untouched. */
 (function(){
-  if(!/[?&]lang=en\b/.test(location.search)) return;
+  if(/[?&]lang=zh\b/.test(location.search)) return;
   document.documentElement.lang = "en";
   var CJK = /[\u3000-\u9fff\uff00-\uffef]/;
   var EXACT = {"少":"Less","多":"More","一":"Mon","三":"Wed","五":"Fri","有":"","其他":"Other","、":", ","。":".","，":", "};

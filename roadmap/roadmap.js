@@ -1,8 +1,8 @@
 (function () {
 'use strict';
 const D = window.LF_RM, qs = new URLSearchParams(location.search);
-let L = qs.get('lang') || localStorage.getItem('lf-lang') || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
-if (!D.ui[L]) L = 'zh';
+let L = qs.get('lang') || localStorage.getItem('lf-lang') || 'en';
+if (!D.ui[L]) L = 'en';
 let R = D.releases.find(r => r.v === qs.get('v')) || D.releases[0];
 const RM = matchMedia('(prefers-reduced-motion: reduce)'), STILL = qs.has('still');
 if (STILL) document.body.classList.add('still');
@@ -108,7 +108,7 @@ function build() {
     <div class="cta rv" data-d="300"><a class="btn-k" href="${GH}/issues/new/choose" target="_blank" rel="noopener">${ic('plus')}${u.cta.ask}${arrow}</a><a class="btn-t" href="${GH}/issues" target="_blank" rel="noopener">${GHM}${u.cta.issues}${arrow}</a></div>
    </section>
   </main>
-  <footer class="ft"><a class="brand" href="${withLang('../')}">${LOGO(1)}<span>LoopForge</span></a><span>${u.foot} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a></span></footer>
+  <footer class="ft"><a class="brand" href="${withLang('../')}">${LOGO(1)}<span>LoopForge</span></a><span>${u.foot} · <a href="${GH}" target="_blank" rel="noopener">github.com/nobru-dev/LoopForge</a></span></footer>
   <div class="rm-dlg" id="rmDlg" hidden><div class="rm-scrim"></div><div class="rm-panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rmDlgT"></div></div>`;
 
   bind();
@@ -236,7 +236,7 @@ function bind() {
 function stars() {
   const show = n => document.querySelectorAll('.ghs .gct').forEach(e => { e.textContent = n >= 1e4 ? (n / 1e3).toFixed(1) + 'k' : n.toLocaleString('en-US'); e.hidden = false; });
   try { const c = JSON.parse(localStorage.getItem('lf-stars') || 'null'); if (c) { show(c.n); if (Date.now() - c.t < 36e5) return; } } catch (e) { /* ignore */ }
-  fetch('https://api.github.com/repos/Tencent/LoopForge').then(r => (r.ok ? r.json() : null)).then(j => {
+  fetch('https://api.github.com/repos/nobru-dev/LoopForge').then(r => (r.ok ? r.json() : null)).then(j => {
     if (j && typeof j.stargazers_count === 'number') { localStorage.setItem('lf-stars', JSON.stringify({ n: j.stargazers_count, t: Date.now() })); show(j.stargazers_count); }
   }).catch(() => {});
 }

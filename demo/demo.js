@@ -1,9 +1,9 @@
 (function(){
 'use strict';
 const qs=new URLSearchParams(location.search);
-let L=qs.get('lang')||localStorage.getItem('lf-lang')||((navigator.language||'').startsWith('zh')?'zh':'en');if(L!=='zh'&&L!=='en')L='zh';
+let L=qs.get('lang')||localStorage.getItem('lf-lang')||'en';if(L!=='zh'&&L!=='en')L='en';
 const Z=(a,b)=>L==='zh'?a:b;
-const SRC=Z('https://media.loopforge.cn/demo/media/loopforge-promo.mp4?v=12','https://media.loopforge.cn/demo/media/loopforge-promo-en.mp4?v=12'),POSTER=Z('https://media.loopforge.cn/demo/media/loopforge-promo.jpg?v=12','https://media.loopforge.cn/demo/media/loopforge-promo-en.jpg?v=12'),GH='https://github.com/Tencent/LoopForge';
+const SRC=Z('https://media.loopforge.cn/demo/media/loopforge-promo.mp4?v=12','https://media.loopforge.cn/demo/media/loopforge-promo-en.mp4?v=12'),POSTER=Z('https://media.loopforge.cn/demo/media/loopforge-promo.jpg?v=12','https://media.loopforge.cn/demo/media/loopforge-promo-en.jpg?v=12'),GH='https://github.com/nobru-dev/LoopForge';
 let lgN=0;
 const LOGO=()=>{const g='lfg'+(++lgN);return `<svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="${g}" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path class="lgp" pathLength="100" d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#${g})" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 const I={
@@ -92,7 +92,7 @@ ${CH.map(([t,a,b,c,d],i)=>`<li><button type="button" data-i="${i}"><span class="
 <div class="row"><span>$</span><code>git clone ${GH}.git && cd LoopForge</code></div><div class="row"><span>$</span><code>bash scripts/install.sh</code></div></div>
 <div class="cta"><a class="btn-k" href="${docs}">${Z('使用文档','Read docs')}<span class="ar">${I.arrow}</span></a><a class="btn-t" href="${home}">${Z('回到首页','Back to home')}<span class="ar">${I.arrow}</span></a></div></section>
 </main>
-<footer class="ft"><a class="brand" href="${home}">${LOGO()}<span>LoopForge</span></a><span>${Z('LoopForge 由腾讯开源，遵循 MIT 协议','LoopForge is open-sourced by Tencent under the MIT License')} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a></span></footer>`;
+<footer class="ft"><a class="brand" href="${home}">${LOGO()}<span>LoopForge</span></a><span>${Z('LoopForge 由腾讯开源，遵循 MIT 协议','LoopForge is open source under the MIT License; this is the English edition of the nobru-dev split of Tencent’s project')} · <a href="${GH}" target="_blank" rel="noopener">github.com/nobru-dev/LoopForge</a></span></footer>`;
 
 
 const $=s=>app.querySelector(s);
